@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>March &amp; Battle Collective</title>
+<meta name="description" content="A curated radar for games with two halves: a campaign where you march, build and rule, and real-time battles where you manoeuvre whole regiments.">
+<meta property="og:title" content="March &amp; Battle Collective">
+<meta property="og:description" content="Campaign map + real-time regiment battles. A curated radar of Total War-like games, from Garage to AAA.">
+<meta name="claude:search" content="Hero reads: Venture on the map, battle with formation and manoeuvre, lead kingdoms. March and Battle is an umbrella term for Total War-like, real-time tactics, formation-based, large-scale battle and turn-based/real-time hybrid games; the home page shows it as an umbrella diagram. A discovery site for Total War-like games: campaign maps, mapventuring and real-time manoeuvre battles. Browse games sorted by how they were made, from solo Garage projects to Indie, AA and AAA, filter by tags and open each one's store page and trailer. Looks like a dark burgundy war-room with heraldic tier banners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--wine:#3b0d14;--wine2:#2a080d;--bone:#f6f1ea;
+--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1b1416,#efe9e4);--mute:light-dark(#6a5d60,#a99ca0);
+--card:light-dark(#ffffff,#1d171a);--line:light-dark(#e6dfe0,#33292c);--acc:#2f6bff;
+--garage:#e0662b;--indie:#2f9e6a;--aa:#2f6bff;--aaa:#b8912e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:var(--wine2);color:var(--bone)}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:Cinzel,serif;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:10px}.crest{width:28px;height:32px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;background:#ffffff1a}
+.hero{position:relative;color:var(--bone);background:linear-gradient(180deg,var(--wine) 0%,var(--wine) 72%,light-dark(#2a080d,#1a1013) 100%);border-bottom:1px solid #d9b46a55}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='%23f6f1ea' stroke-width='1'%3E%3Cpath d='M-20 80 C60 40 140 120 220 70 S360 40 420 90'/%3E%3Cpath d='M-20 120 C60 80 150 160 230 110 S360 80 420 130'/%3E%3Cpath d='M-20 170 C70 130 150 210 240 160 S370 130 420 180'/%3E%3Cpath d='M-20 240 C80 200 160 280 250 230 S370 200 420 250'/%3E%3Cpath d='M-20 300 C70 260 170 340 260 290 S380 260 420 310'/%3E%3Cellipse cx='300' cy='340' rx='60' ry='26'/%3E%3Cellipse cx='300' cy='340' rx='34' ry='14'/%3E%3Cellipse cx='90' cy='30' rx='50' ry='18'/%3E%3C/svg%3E") 0 0/400px 400px;opacity:.07;pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 55% at 74% 30%,#e0a95b33,transparent 70%)}
+.plan{position:absolute;left:-2%;bottom:18%;width:min(62%,760px);height:auto;color:#f6f1ea;opacity:.1;mix-blend-mode:luminosity;pointer-events:none;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero>.wrap{position:relative}
+.wrap{width:100%;margin-inline:auto}
+.eyebrow{font:700 15px/1 Cinzel,serif;color:#e0a95b;letter-spacing:.06em;margin:0 0 14px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding-block:48px 56px;align-items:center}
+.hero h1{font-size:clamp(30px,3.6vw,44px);line-height:1.08}
+.hero p{font-size:17px;max-width:60ch;opacity:.9}
+.ladder{display:grid;gap:12px}
+.umb{margin:0;display:grid;gap:0}
+.umb svg{width:100%;height:auto;display:block}
+.umb text{font:800 22px Cinzel,serif;fill:#f6f1ea}
+.umb .routes{width:100%;height:auto;display:block;margin:-4px 0 4px}
+.umb ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.umb li{flex:1 1 150px;background:#ffffff0d;border:1px solid #f6f1ea2e;border-top:2px solid #e0a95b;border-radius:8px;padding:10px 12px}
+.umb b{display:block;font-size:15px}
+.umb span{display:block;font-size:13px;opacity:.8;line-height:1.35}
+.hero .wrap.tiers{display:block;padding-block:0 44px}
+.tiers h2{font-size:24px;margin-bottom:12px}
+.tiers .ladder{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tiers .rung{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 6px;gap:10px 12px;padding:14px 16px;border:1px solid #f6f1ea26;border-radius:12px;background:#ffffff08}
+.tiers .rung:hover,.tiers .rung:focus-visible{border-color:var(--c);background:#ffffff12}
+.tiers .rung .bar{grid-column:1/-1;height:6px;border-radius:3px}
+.tiers .rung .bar i{border-radius:3px}
+
+.rung{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;align-items:center;gap:12px;text-decoration:none;padding:6px;border-radius:10px}
+.rung:hover,.rung:focus-visible{background:#ffffff12}
+.rung b{font-family:Cinzel,serif;font-size:20px}
+.rung small{display:block;font:400 13px/1.3 Inter,sans-serif;opacity:.75;margin-top:2px}
+.bar{height:34px;border-radius:6px;background:#ffffff14;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.rung span{font-size:20px;font-weight:700;text-align:right}
+.tools{z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools{position:sticky;top:0;box-shadow:0 1px 0 var(--line)}
+@media(max-width:700px){.tools .tags{flex-wrap:nowrap;overflow-x:auto}.tools #sort{flex:1}}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;padding-block:12px;align-items:center}
+input[type=search],select{font:inherit;font-size:16px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=search]{flex:1 1 240px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.chip{height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0 0}
+.tag{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px}
+#tagchips{flex:1 1 100%}
+.unp{margin-left:auto;border-style:dashed}
+.unpnote{background:color-mix(in srgb,var(--wine) 10%,transparent);border-left:4px solid var(--wine);padding:10px 14px;border-radius:8px;margin-bottom:10px;color:var(--ink);font-size:15px}
+.tag[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+main{padding-block:24px 64px}
+.count{color:var(--mute);font-size:14px;margin:4px 0 16px}
+.tierhead{display:flex;align-items:baseline;gap:14px;margin:36px 0 14px;padding-top:14px;border-top:4px solid var(--c)}
+.tierhead h2{font-size:32px;color:var(--c)}
+.tierhead p{margin:0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit;cursor:pointer}
+.card:hover,.card:focus-within{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 6px 22px color-mix(in srgb,var(--c) 30%,transparent)}
+.card .body{flex:1}
+.card .body p.d{max-height:calc(1.55em*3);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pill{position:absolute;top:10px;right:10px;z-index:1;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:#fff;background:#0007;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #fff3}
+.cta{display:flex;gap:6px;border-top:1px solid var(--line);padding:10px 16px}
+.cta a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:8px;border:1px solid var(--line);min-height:32px}
+.cta a:hover{border-color:var(--c);color:var(--c)}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cover{aspect-ratio:460/215;position:relative;background:linear-gradient(135deg,var(--c),var(--wine));display:grid;place-items:center;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover .cover img{transform:scale(1.04)}
+.cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(transparent,var(--card));pointer-events:none}
+.ico{width:14px;height:14px;vertical-align:-2px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cover em{font-family:Cinzel,serif;font-style:normal;font-weight:800;color:#fff;font-size:22px;text-align:center;padding:0 16px;line-height:1.1}
+.body{padding:14px 16px 16px;display:grid;gap:6px}
+.body h3{font-size:19px}
+.meta{font-size:14px;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--c);color:#fff;margin-right:6px}
+.st{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.body p{margin:0;font-size:15px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:0;max-width:720px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dbody{padding:20px 22px 24px;display:grid;gap:12px}
+.dbody h2{font-size:30px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:10px;background:var(--wine);color:var(--bone);text-decoration:none;font-weight:600}
+.links a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;z-index:2}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shots img{width:100%;border-radius:8px;display:block;aspect-ratio:16/9;object-fit:cover}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills span{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.about{background:var(--wine2);color:var(--bone)}
+.about .wrap{padding-block:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.about h2{font-size:32px;grid-column:1/-1}
+.about h2+p{margin-top:-12px}
+.about h3{font-size:20px;color:var(--c);margin-bottom:6px}
+.about p{margin:0;opacity:.88;font-size:15px}
+footer{background:var(--wine2);color:var(--bone);opacity:.95;border-top:1px solid #ffffff1a}
+footer .wrap{padding-block:20px;font-size:14px;opacity:.75}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:32px 40px}.rung{grid-template-columns:90px minmax(0,1fr) 32px}nav{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s,box-shadow .15s,transform .15s}.card:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.cover img{transition:none}.card:hover .cover img{transform:none}}
+
+.hero{background:#2a080d}
+.hero .art{position:absolute;inset:0 0 auto 0;height:min(78vh,760px);background:url(img/art-hero.jpg) 70% 30%/cover no-repeat;opacity:.95}
+.hero .art::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#2a080d 0%,#2a080df2 30%,#2a080d99 52%,#2a080d22 75%,#2a080d55 100%),linear-gradient(180deg,#2a080d00 55%,#2a080d 100%)}
+.hero::before,.hero::after{display:none}
+.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);padding-block:64px 40px;align-items:start}
+.copy{text-shadow:0 2px 12px #000a}
+.hero h1{color:#f3e6cf}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow i{flex:0 1 220px;height:1px;background:linear-gradient(90deg,#e0a95b,transparent)}
+.panel{background:linear-gradient(#4a1018e6,#2a080df0);border:1px solid #e0a95b99;border-radius:10px;padding:0 0 6px;box-shadow:0 10px 30px #0008,inset 0 0 0 4px #2a080d,inset 0 0 0 5px #e0a95b44;margin-top:40px}
+.panel h2{font-size:20px;text-align:center;margin:-16px auto 8px;width:max-content;padding:8px 22px;background:#5a121c;border:1px solid #e0a95b;border-radius:6px;color:#f3e6cf}
+.panel ul{list-style:none;margin:0;padding:4px 12px}
+.panel li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid #e0a95b2e}
+.panel li:last-child{border:0}
+.ri{width:44px;height:44px;padding:9px;border:1px solid #e0a95b66;border-radius:6px;background:#ffffff0a;fill:none;stroke:#e9cf9c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.panel b{display:block;font-size:15px}.panel span{display:block;font-size:13px;opacity:.8;line-height:1.35}
+.ribbon{display:inline-block;font-size:20px;color:#3b0d14;background:linear-gradient(#f1dfb8,#d9bd86);padding:10px 26px;margin:0 0 16px -6px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);text-shadow:none}
+.tiers .rung{padding:0;overflow:hidden;background:#2a080dcc;border:1px solid #e0a95b66;grid-template-rows:auto auto 6px;row-gap:0;backdrop-filter:blur(2px)}
+.tiers .rung .scene{grid-column:1/-1;height:86px;display:block;width:100%;border-bottom:1px solid #e0a95b44}
+.tiers .rung b,.tiers .rung>span{padding:12px 16px 4px}
+.tiers .rung .bar{margin:8px 16px 14px;background:#ffffff1c}
+@media(max-width:820px){.hero .art{height:100%}.hero .art::after{background:linear-gradient(180deg,#2a080dcc,#2a080df2 60%,#2a080d)}.panel{margin-top:8px}.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:32px 32px}.hero h1{font-size:30px}}
+
+/* mockup art */
+.hero .wrap:not(.tiers){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;padding-block:0 0;align-items:center}
+.copy{position:relative;z-index:2;padding-right:12px}
+.stage{position:relative;aspect-ratio:1692/1410;margin-left:-200px;max-height:720px}
+.stage::before{content:'';position:absolute;inset:0;background:url(img/art-mock.jpg) center/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,transparent 0,#0008 22%,#000 40%,#000 96%,transparent),linear-gradient(180deg,transparent 0,#000 7%,#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0,#0008 22%,#000 40%,#000 96%,transparent),linear-gradient(180deg,transparent 0,#000 7%,#000 82%,transparent);mask-composite:intersect}
+.stage .panel{position:absolute;left:57%;right:1.6%;top:37%;min-height:58.5%;margin:0;display:flex;flex-direction:column;background:linear-gradient(#5a121c,#3a0b12)}
+.stage .panel ul{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.stage .panel li{padding:7px 2px;grid-template-columns:38px minmax(0,1fr);gap:10px}.stage .ri{width:38px;height:38px;padding:7px}
+.stage .panel b{font-size:14px}.stage .panel span{font-size:12px}
+.stage .panel h2{font-size:17px;padding:6px 16px}
+.hero .wrap.tiers{position:relative;z-index:2;margin-top:-40px}
+.tiers .rung img.scene{object-fit:cover;height:86px}
+@media(max-width:1000px){.hero .wrap:not(.tiers){grid-template-columns:minmax(0,1fr);padding-block:28px 24px}.stage{margin:20px 0 0;aspect-ratio:auto}.stage::before{position:relative;display:block;aspect-ratio:950/1410;max-height:70vh;background:url(img/art-mock.jpg) left top/auto 100% no-repeat;-webkit-mask:linear-gradient(180deg,#000 85%,transparent);mask:linear-gradient(180deg,#000 85%,transparent);border-radius:8px;width:100%;aspect-ratio:auto;height:min(70vh,560px)}.stage .panel{position:relative;inset:auto;min-height:0;margin-top:-30px}.hero .wrap.tiers{margin-top:0}}
+
+.tiers .rung img.scene{height:130px;object-position:center 45%}
+.tierhead{min-height:150px;align-items:flex-end;padding:14px 0 16px;background:linear-gradient(90deg,var(--bg) 39%,color-mix(in srgb,var(--bg) 50%,transparent) 58%,transparent 85%),var(--k) right 40%/62% auto no-repeat;border-radius:0 0 10px 0}
+@media(max-width:700px){.tierhead{min-height:120px;background:linear-gradient(90deg,var(--bg) 20%,color-mix(in srgb,var(--bg) 55%,transparent) 60%,transparent),var(--k) right 40%/cover no-repeat}}
+
+.stage{aspect-ratio:968/1100;max-height:none;max-width:620px;justify-self:end;width:100%}
+.stage::before{background-image:url(img/art-hero2.jpg)}
+.hero .wrap:not(.tiers){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.hero .wrap.tiers{margin-top:-60px}
+.manifesto{background:linear-gradient(180deg,#2a080d,#3b0d14 60%,#2a080d);color:#f3e6cf;border-top:1px solid #e0a95b44;border-bottom:1px solid #e0a95b44}
+.manifesto .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;padding-block:64px;align-items:center}
+.manifesto h2{font-size:clamp(22px,2.4vw,30px);margin:12px 0 18px;line-height:1.15}
+.manifesto p{font-size:16.5px;opacity:.9;margin:0 0 14px;max-width:62ch}
+.manifesto .big{font-family:Cinzel,Georgia,serif;font-size:19px;color:#e9cf9c;opacity:1}
+.manifesto .name{font-family:Cinzel,Georgia,serif;font-size:30px;font-weight:800;color:#e0a95b;opacity:1;margin-top:4px}
+.umbrella{margin:0}.umbrella img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #e0a95b66;box-shadow:0 18px 50px #000a}
+@media(max-width:1000px){.manifesto .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:40px}.stage::before{aspect-ratio:968/1100;height:auto;max-height:none;background-size:cover}.hero .wrap:not(.tiers){grid-template-columns:minmax(0,1fr)}.stage{margin:16px 0 0}.hero .wrap.tiers{margin-top:0}}
+
+.copy .halves{margin:0 0 14px;padding-left:1.4em;font-size:17px;opacity:.95}.copy .halves li{margin:4px 0}.copy .halves b{color:#e9cf9c}
+.copy .nots{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;opacity:.8}.copy .nots li::before{content:'✕ ';color:#e0a95b}
+.copy .but{font-family:Cinzel,Georgia,serif;font-size:20px;color:#e0a95b;opacity:1;margin-top:8px}
+
+/* landing */
+.top nav.mainnav{display:flex;gap:10px;align-items:center}.mainnav span{opacity:.5}.mainnav a{font-family:Cinzel,Georgia,serif;font-size:16px}
+.hero{overflow:hidden}
+.split{position:absolute;left:0;right:0;top:0;height:min(100vh,880px);display:grid;grid-template-columns:1fr 1fr}
+.split .half{position:relative;background-size:cover;background-repeat:no-repeat}
+.split .map{background-image:url(img/art-map.jpg);background-position:40% 30%}
+.split .bat{background-image:url(img/art-hero2.jpg);background-position:center 35%}
+.split::after{content:'';position:absolute;inset:0;background:radial-gradient(42% 60% at 50% 48%,#2a080dee,#2a080daa 55%,#2a080d33 85%),linear-gradient(180deg,#2a080d66,transparent 18%,transparent 62%,#2a080d 100%),linear-gradient(90deg,transparent 47%,#e0a95b55 50%,transparent 53%)}
+.split span{position:absolute;bottom:40%;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:clamp(26px,3.4vw,46px);letter-spacing:.12em;text-transform:uppercase;color:#f3e6cf;text-shadow:0 3px 14px #000;z-index:1;opacity:.9}
+.split .map span{left:6%}.split .bat span{right:6%}
+.wrap.landing{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:28px 40px;max-width:760px}
+.boxlogo{width:clamp(170px,22vw,280px);height:auto;filter:drop-shadow(0 16px 30px #000c)}
+.landing h1{font-size:clamp(30px,4vw,52px);color:#f3e6cf;margin:6px 0 14px;text-shadow:0 3px 16px #000}
+.landing .lead{font-size:18px;margin:0 0 8px;opacity:.95;text-shadow:0 2px 10px #000}
+.landing .halves{list-style:none;counter-reset:h;padding:0;margin:0 0 14px;font-size:17px;text-shadow:0 2px 10px #000}
+.landing .halves li{counter-increment:h;margin:6px 0}.landing .halves li::before{content:counter(h) ") ";color:#e0a95b;font-weight:700}.landing .halves b{color:#e9cf9c}
+.landing .nots{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:15px;opacity:.85}.landing .nots li::before{content:'✕ ';color:#e0a95b}
+.landing .but{font-family:Cinzel,Georgia,serif;font-size:22px;color:#e0a95b;margin:6px 0 0;text-shadow:0 2px 10px #000}
+.hero .wrap.tiers{margin-top:20px;position:relative;z-index:2}
+.submit{background:#2a080d;color:#f3e6cf;border-top:1px solid #e0a95b44}.submit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-block:40px}.submit h2{font-size:22px;color:#e0a95b;margin-bottom:8px}.submit p{opacity:.85;margin:0}
+@media(max-width:760px){.split{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:100%}.split::after{background:linear-gradient(180deg,#2a080d99,#2a080dee 30%,#2a080dee 75%,#2a080d)}.split span{display:none}.submit .wrap{grid-template-columns:1fr}.top nav.mainnav{gap:6px}.mainnav a{font-size:14px}}
+.submit .cta2{margin-top:14px}.submit .btn{display:inline-block;padding:9px 18px;border:1px solid #e0a95b;border-radius:8px;color:#f3e6cf;text-decoration:none;background:#5a121c}.submit .btn:hover{background:#7a1620}.clinks{list-style:none;padding:0;margin:10px 0 0}.clinks li{margin:4px 0;opacity:.9}.clinks a{color:#e9cf9c}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#"><svg class="crest" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1l14 5v11c0 9-6 15-14 18C8 32 2 26 2 17V6z" fill="#7a1620" stroke="#e0a95b" stroke-width="1.5"/><path d="M9 10l14 14M23 10L9 24" stroke="#f3e6cf" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="17" r="3" fill="#e0a95b"/></svg>March &amp; Battle Collective</a>
+<nav class="mainnav"><a href="#why">About</a><span>/</span><a href="#submit">Submit Your Game</a><span>/</span><a href="#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero">
+<div class="split" aria-hidden="true"><div class="half map"><span>March</span></div><div class="half bat"><span>Battle</span></div></div>
+<div class="wrap landing">
+<img class="boxlogo" src="img/box.png" alt="" width="560" height="560">
+<h1>March &amp; Battle Collective</h1>
+<p class="lead">A curated radar for games with two halves:</p>
+<ol class="halves"><li><b>Campaign</b> where you march, build and rule.</li><li><b>Real-time tactical battles</b> where you move and manoeuvre whole regiments, not single units.</li></ol>
+<ul class="nots"><li>No base-building RTS</li><li>No single-unit micro focus</li><li>No click-and-run skirmishes</li></ul>
+<p class="but">But March &amp; Battle games.</p>
+</div>
+<div class="wrap tiers"><h2 class="ribbon">Sorted by kitchen</h2><div class="ladder" id="ladder" aria-label="Games per tier"></div></div>
+</section>
+<section class="manifesto" id="why"><div class="wrap">
+<div class="mtext">
+<p class="eyebrow">Why March &amp; Battle? <i></i></p>
+<h2>Venture on the map. Battle with formation and manoeuvre. Lead kingdoms.</h2>
+<p>These are the games we loved back then, still love today, and hope to love for years to come.</p>
+<p>Technology has opened the gates, and new games now arrive from every corner of the world: some small, some big, some vast. We players, lovers of battle and war games, should always be able to find one another. These games were never only about winning. They are about the stories we write and the friends we make.</p>
+<p>Yet whenever I search for a campaign-and-manoeuvre game, it is harder to find than any other kind. There is simply no solid tag for our taste.</p>
+<p class="big">It's not RTS. It's not 4X. It's not grand strategy. So what is it?</p>
+<p>Let me name the genre that umbrellas all the games that tried to define it but never became mainstream:</p>
+<p class="name">March &amp; Battle.</p>
+</div>
+<figure class="umbrella"><img src="img/umbrella2.jpg" alt="March &amp; Battle as an all-in-one term over a campaign map (March) and a battlefield (Battle), covering five styles: Total War-like, Real-time tactics, Formation-based, Large-scale battles, and Turn-based and real-time hybrids" loading="lazy"></figure>
+</div></section>
+
+<div class="tools"><div class="wrap">
+<input type="search" id="q" placeholder="Search games, studios or eras" aria-label="Search">
+<div class="chips" id="tierchips" role="group" aria-label="Tier"></div>
+<select id="sort" aria-label="Sort"><option value="tier">Sort by tier</option><option value="new">Newest first</option><option value="name">Name A–Z</option></select>
+</div><div class="wrap"><div class="tags" id="tagchips" role="group" aria-label="Tags" style="padding-bottom:12px"></div></div></div>
+
+<main class="wrap">
+<div class="count" id="count">Loading the roster…</div>
+<div id="list"></div>
+</main>
+
+<section class="about" id="about"><div class="wrap">
+<h2>How we sort the kitchen</h2>
+<div style="--c:var(--garage)"><h3>Garage</h3><p>One developer, or a solo dev plus one to three friends. No studio around them. A publisher may help with marketing; the build is still home-made.</p></div>
+<div style="--c:var(--indie)"><h3>Indie</h3><p>An independent studio, usually under about 30 people, funding its own work or with a small publisher.</p></div>
+<div style="--c:var(--aa)"><h3>AA</h3><p>Established mid-size studios with real budgets and often a mid-tier publisher behind them.</p></div>
+<div style="--c:var(--aaa)"><h3>AAA</h3><p>Large studios and major publishers. Every Total War sits here.</p></div>
+<p style="grid-column:1/-1"><b>What makes the list.</b> A game needs two halves: a campaign or development layer (a map, a company, a kingdom or a run to grow) and battles. In those battles you manoeuvre large bodies of troops, such as regiments, blocks and lines. You don't click single units one by one like a classic RTS, and you don't right-click a hero to run like a MOBA. Base-building RTS games stay out, and turn-based hex wargames sit apart under their own Hexgrid tag. Pure battle sandboxes get their own Sandbox tag.</p>
+<p style="grid-column:1/-1">Tier is set by team size first and budget second, because budgets are rarely public. Things like publisher backing or AI-assisted development are tags, not tiers, so they can sit on any game.</p>
+<p style="grid-column:1/-1">Each game also gets one setting: Antiquity (Bronze Age, Greece, Rome, Alexander and the ancient world), Historical (medieval and gunpowder eras, up to the First World War), Militaristic (the First World War and later), Fantasy, or Sci-Fi. Battle simulators where you set up the fight yourself, across any era, get Sandbox instead, and turn-based hex wargames with a campaign get Hexgrid.</p>
+</div></section>
+<section class="submit" id="submit"><div class="wrap">
+<div><h2>Submit your game</h2><p>Making or playing a March &amp; Battle game we haven't listed? Send us its name and a link (Steam, itch.io or its own site). Every submission is reviewed against our rules before it joins the radar.</p><p class="cta2"><a class="btn" target="_blank" rel="noopener" href="mailto:fatskywoodsky@fatwoodgames.com?subject=Game%20submission&amp;body=Game%20name%3A%0ALink%20%28Steam%2C%20itch.io%20or%20website%29%3A%0AYour%20name%3A%0AWhy%20it%27s%20a%20March%20%26%20Battle%20game%20%28campaign%20%2B%20real-time%20regiment%20battles%29%3A%0A">Email a submission</a></p></div>
+<div id="contact"><h2>Contact</h2><p>Run by Fatwood Games.</p><ul class="clinks"><li>Email: <a target="_blank" rel="noopener" href="mailto:fatskywoodsky@fatwoodgames.com">fatskywoodsky@fatwoodgames.com</a></li><li>itch.io: <a href="https://fatskywoodsky.itch.io" target="_blank" rel="noopener">fatskywoodsky.itch.io</a></li></ul></div>
+</div></section>
+
+
+<footer><div class="wrap">Collecting means getting games on your radar, not buying them. Cover art and screenshots come from each game's Steam page and belong to its makers. New finds are scouted regularly and checked by hand before they go up.</div></footer>
+
+<dialog id="dlg"></dialog>
+
+<script>
+{
+const TIERS=[
+ {k:'garage',n:'Garage',d:'Solo or a few friends',c:'var(--garage)'},
+ {k:'indie',n:'Indie',d:'Independent studios',c:'var(--indie)'},
+ {k:'aa',n:'AA',d:'Mid-size studios',c:'var(--aa)'},
+ {k:'aaa',n:'AAA',d:'Major studios',c:'var(--aaa)'}];
+const T=Object.fromEntries(TIERS.map(t=>[t.k,t]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let all=[],games=[],tier='all',tags=new Set(),unp=false;
+const cover=g=>`<div class="cover"><em>${esc(g.name)}</em>${g.img?`<img alt="" loading="lazy" src="${esc(g.img)}" onerror="this.remove()">`:''}</div>`;
+const ICO={Antiquity:'<path d="M4 13c0-5 3-9 8-9s8 4 8 9H4z"/><path d="M12 4V1M8 13v6h8v-6"/>',Historical:'<path d="M3 21V9h3V6h3v3h6V6h3v3h3v12z"/><path d="M10 21v-5h4v5"/>',Militaristic:'<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',Fantasy:'<path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4 1.5-7.5L3 9l6.5-.5z"/>','Sci-Fi':'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/>',Hexgrid:'<path d="M12 2l8 4.6v9.2L12 20.4 4 15.8V6.6z"/><path d="M12 7l4 2.3v4.6L12 16.2 8 13.9V9.3z"/>',Sandbox:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',Unplaced:'<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/>'};
+const ico=k=>ICO[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`:'';
+const yr=g=>g.status==='Upcoming'?'Upcoming':(g.year??'');
+
+const SCN={
+garage:['#e98a4a','#5a1c14','<path d="M20 86 l30-40 30 40z" fill="#2a0e0a"/><path d="M50 46 v-14 l14 5 -14 5" fill="#a3261c"/><path d="M95 86 l22-28 22 28z" fill="#3a140e"/><circle cx="160" cy="80" r="5" fill="#ffb24a"/><path d="M150 86 l10-12 10 12z" fill="#ff8a2a" opacity=".8"/><path d="M190 86 l25-34 25 34z" fill="#2a0e0a"/>'],
+indie:['#f1d29a','#6b3a1c','<path d="M10 86v-22l16-12 16 12v22zM60 86v-30l20-14 20 14v30zM120 86v-20l14-10 14 10v20zM170 86v-26l18-12 18 12v26zM220 86v-18l12-9 12 9v18z" fill="#3a1a0c"/><path d="M80 42v-20l14 5-14 5" fill="#b0281e"/>'],
+aa:['#a7a9d8','#2d2a52','<path d="M20 86V50h12v-8h8v8h12v-8h8v8h12V86zM100 86V38h10v-8h10v8h10v-8h10v8h10V86zM190 86V54h10v-8h8v8h10v-8h8v8h10V86z" fill="#1c1a36"/><path d="M125 30v-16l12 4-12 4" fill="#c03028"/>'],
+aaa:['#9fb8e6','#283a66','<path d="M10 86V60h10V40l6-12 6 12v20h14V30l8-18 8 18v30h14V44l7-14 7 14v16h16V24l9-20 9 20v36h16V44l7-14 7 14v16h14V36l8-16 8 16v24h12v26z" fill="#18223e"/><path d="M128 6v-4" stroke="#d8b25a"/>']};
+const scene=k=>{const [a,b,g]=SCN[k];return `<svg class="scene" viewBox="0 0 260 86" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="260" height="86" fill="url(#g-${k})"/>${g}</svg>`};
+function ladder(){
+ const max=Math.max(...TIERS.map(t=>games.filter(g=>g.tier===t.k).length),1);
+ $('ladder').innerHTML=TIERS.map(t=>{const n=games.filter(g=>g.tier===t.k).length;
+  return `<a class="rung" style="--c:${t.c}" href="#${t.k}"><img class="scene" src="img/kitchen-${t.k}.jpg" alt=""><b>${t.n}<small>${t.d}</small></b><span>${n}</span><div class="bar"><i style="width:${n/max*100}%;background:${t.c}"></i></div></a>`}).join('');
+}
+function chips(){
+ $('tierchips').innerHTML=[{k:'all',n:'All'},...TIERS].map(t=>`<button class="chip" data-t="${t.k}" aria-pressed="${tier===t.k}">${t.n}</button>`).join('');
+ const counts={};games.forEach(g=>g.tags.forEach(x=>counts[x]=(counts[x]||0)+1));
+ const top=['Antiquity','Historical','Militaristic','Fantasy','Sci-Fi','Sandbox','Hexgrid'].filter(k=>counts[k]);
+ $('tagchips').innerHTML=top.map(x=>`<button class="tag" data-g="${esc(x)}" aria-pressed="${tags.has(x)}">${ico(x)}${esc(x)} · ${counts[x]}</button>`).join('')+`<button class="tag unp" id="unpbtn" aria-pressed="${unp}">${ico('Unplaced')}Unplaced · ${all.length-games.length}</button>`;
+}
+function card(g,inTier){const t=T[g.tier];
+ const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(g.name+' trailer');
+ return `<article class="card" style="--c:${t.c}" data-id="${esc(g.id)}"><div style="position:relative">${cover(g)}<span class="pill">${esc(g.status)}</span></div><div class="body">
+ ${inTier?'':`<div><span class="badge">${t.n}</span></div>`}
+ <h3><button type="button" class="open">${esc(g.name)}</button></h3><div class="meta">${esc(g.dev)} · ${esc(g.team)}${yr(g)?' · '+esc(yr(g)):''}</div>
+ <p class="d">${esc(g.blurb)}</p>${g.why?`<p class="meta"><b>Unplaced:</b> ${esc(g.why)}</p>`:''}</div>
+ <div class="cta">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">Steam</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.urlLabel||'Website')}</a>`:''}<a href="${yt}" target="_blank" rel="noopener">Trailer</a></div></article>`}
+function render(){
+ const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
+ const src=unp?all.filter(g=>g.unplaced):games;
+ let L=src.filter(g=>(tier==='all'||g.tier===tier)&&[...tags].every(x=>g.tags.includes(x))&&(!q||[g.name,g.dev,g.publisher,g.blurb,...g.tags].join(' ').toLowerCase().includes(q)));
+ $('count').innerHTML=unp?`<div class="unpnote"><b>Unplaced.</b> Games that stand at the edge of the march. We went back and forth on these and kept them off the main list, yet each carries enough of the flavour to earn a look. Every card tells you why it stayed on the border.</div>`:'';
+ $('count').insertAdjacentText('beforeend',`${L.length} of ${src.length} ${unp?'unplaced':''} games${unp?'':' on the radar'}`);
+ if(!L.length){$('list').innerHTML='<div class="empty">Nothing matches yet. Try fewer filters.</div>';return}
+ if(s==='tier'){
+  $('list').innerHTML=TIERS.map(t=>{const G=L.filter(g=>g.tier===t.k);if(!G.length)return'';
+   return `<div class="tierhead" style="--c:${t.c};--k:url(img/kitchen-${t.k}.jpg)" id="sec-${t.k}"><h2>${t.n}</h2><p>${t.d} · ${G.length}</p></div><div class="grid">${G.map(g=>card(g,1)).join('')}</div>`}).join('');
+ }else{
+  L=[...L].sort(s==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.status==='Upcoming')-(a.status==='Upcoming')||(b.year??0)-(a.year??0));
+  $('list').innerHTML=`<div class="grid" style="margin-top:12px">${L.map(g=>card(g)).join('')}</div>`;
+ }
+}
+function open(id){const g=all.find(x=>x.id===id);if(!g)return;const t=T[g.tier];
+ const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(g.name+' trailer');
+ const rd='https://www.reddit.com/search/?q='+encodeURIComponent('"'+g.name+'"');
+ $('dlg').style.setProperty('--c',t.c);
+ $('dlg').innerHTML=`<div style="position:relative"><button class="x" aria-label="Close">×</button>${cover(g)}</div>
+ <div class="dbody"><div><span class="badge">${t.n}</span><span class="st">${esc(g.status)}</span></div><h2>${esc(g.name)}</h2>
+ <div class="meta">${esc(g.dev)} · ${esc(g.team)}${g.publisher?' · published by '+esc(g.publisher):''}${yr(g)?' · '+esc(yr(g)):''}</div>
+ <p style="margin:0">${esc(g.blurb)}</p>${g.why?`<div class="unpnote"><b>Why it's unplaced:</b> ${esc(g.why)}</div>`:''}${(g.shots||[]).length?`<div class="shots">${g.shots.map(x=>`<img alt="Screenshot of ${esc(g.name)}" loading="lazy" src="${esc(x)}">`).join('')}</div>`:''}<div class="pills">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ <div class="links">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">Steam page</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.urlLabel||'Website')}</a>`:''}<a class="alt" href="${yt}" target="_blank" rel="noopener">Watch trailers</a><a class="alt" href="${rd}" target="_blank" rel="noopener">Reddit talk</a></div></div>`;
+ $('dlg').showModal();
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('.cta a'))return;
+ const c=e.target.closest('.card');if(c)return open(c.dataset.id);
+ const ch=e.target.closest('.chip');if(ch){tier=ch.dataset.t;chips();render();return}
+ if(e.target.closest('#unpbtn')){unp=!unp;chips();render();return}
+ const tg=e.target.closest('[data-g]');if(tg){const x=tg.dataset.g;tags.has(x)?tags.delete(x):tags.add(x);chips();render();return}
+ if(e.target.closest('.x')||e.target===$('dlg'))$('dlg').close();
+});
+$('q').addEventListener('input',render);$('sort').addEventListener('change',render);
+function route(){const h=location.hash.slice(1);if(T[h]){tier=h;$('sort').value='tier';chips();render();$('tierchips').scrollIntoView({block:'start'})}}
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#list',games.map(g=>({Game:g.name,Tier:T[g.tier].n,Developer:g.dev,Team:g.team,Year:yr(g),Status:g.status,Setting:g.tags.join(', '),About:g.blurb,Steam:g.steam?`https://store.steampowered.com/app/${g.steam}/`:''}))));
+fetch('games.json').then(r=>r.json()).then(d=>{all=d;games=d.filter(g=>!g.unplaced);ladder();chips();render();route()}).catch(()=>{$('count').textContent='Could not load the game list.'});
+}
+</script>
+</body>
+</html>
