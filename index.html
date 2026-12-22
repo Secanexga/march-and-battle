@@ -296,7 +296,6 @@ html{scroll-padding-top:130px}
 <h1>March &amp; Battle Collective</h1>
 <p class="tagline">A curated list of games for war game lovers and connoisseurs.</p>
 </div>
-<div class="wrap tiers"><h2 class="ribbon">Sorted by kitchen</h2><div class="ladder" id="ladder" aria-label="Games per tier"></div></div>
 </section>
 <div class="tools"><div class="wrap">
 <input type="search" id="q" placeholder="Search games, studios or eras" aria-label="Search">
@@ -382,13 +381,14 @@ aa:['#a7a9d8','#2d2a52','<path d="M20 86V50h12v-8h8v8h12v-8h8v8h12V86zM100 86V38
 aaa:['#9fb8e6','#283a66','<path d="M10 86V60h10V40l6-12 6 12v20h14V30l8-18 8 18v30h14V44l7-14 7 14v16h16V24l9-20 9 20v36h16V44l7-14 7 14v16h14V36l8-16 8 16v24h12v26z" fill="#18223e"/><path d="M128 6v-4" stroke="#d8b25a"/>']};
 const scene=k=>{const [a,b,g]=SCN[k];return `<svg class="scene" viewBox="0 0 260 86" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="260" height="86" fill="url(#g-${k})"/>${g}</svg>`};
 function ladder(){
+ if(!$('ladder'))return;
  const max=Math.max(...TIERS.map(t=>games.filter(g=>g.tier===t.k).length),1);
  $('ladder').innerHTML=TIERS.map(t=>{const n=games.filter(g=>g.tier===t.k).length;
   return `<button class="rung" style="--c:${t.c}" data-t="${t.k}"><img class="scene" src="img/kitchen-${t.k}.jpg" alt=""><b>${t.n}<small>${td(t)}</small></b><span>${n}</span><div class="bar"><i style="width:${n/max*100}%;background:${t.c}"></i></div></button>`}).join('');
 }
 function chips(){
  libraryControls();
- for(const b of $('ladder').children)b.setAttribute('aria-pressed',b.dataset.t===tier);
+ for(const b of ($('ladder')?.children||[]))b.setAttribute('aria-pressed',b.dataset.t===tier);
  const counts={};games.forEach(g=>g.tags.forEach(x=>counts[x]=(counts[x]||0)+1));
  const top=['Antiquity','Historical','Militaristic','Fantasy','Sci-Fi','Sandbox','Hexgrid'].filter(k=>counts[k]);
  $('tagchips').innerHTML='<button class="tag" id="allthemes" aria-pressed="'+(!tags.size)+'">'+tr('Tümü','All')+'</button>'+top.map(x=>`<button class="tag" data-g="${esc(x)}" title="${counts[x]}" aria-pressed="${tags.has(x)}">${esc(tl('tags',x))}</button>`).join('');
