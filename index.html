@@ -289,6 +289,13 @@ html{scroll-padding-top:130px}
 <nav class="mainnav"><a href="#about">About</a><span>/</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdScSpvs2Puj5_1tVHpbvLhGFI7IWnqNSCHYuJxeeCUI5TRIw/viewform" target="_blank" rel="noopener">Submit Your Game</a><span>/</span><a href="#contact">Contact</a><span>/</span><button type="button" id="langbtn" class="langbtn" aria-label="Türkçe">TR</button></nav>
 </div></header>
 
+<div class="tools"><div class="wrap">
+<input type="search" id="q" placeholder="Search games, studios or eras" aria-label="Search">
+
+<select id="sort" aria-label="Sort"><option value="tier">Sort by tier</option><option value="new">Newest first</option><option value="name">Name A–Z</option><option value="added">Recently added</option></select>
+<button id="filters" aria-controls="extras" aria-expanded="false">Filtreler</button>
+<div id="extras" hidden><select id="mode"></select><button id="random"></button><button id="reset"></button></div>
+<div class="tags" id="tagchips" role="group" aria-label="Tags"></div></div></div>
 <section class="hero">
 <div class="split" aria-hidden="true"><div class="half map"></div><div class="half bat"></div></div>
 <div class="wrap landing">
@@ -297,13 +304,6 @@ html{scroll-padding-top:130px}
 <p class="tagline">A curated list of games for war game lovers and connoisseurs.</p>
 </div>
 </section>
-<div class="tools"><div class="wrap">
-<input type="search" id="q" placeholder="Search games, studios or eras" aria-label="Search">
-
-<select id="sort" aria-label="Sort"><option value="tier">Sort by tier</option><option value="new">Newest first</option><option value="name">Name A–Z</option><option value="added">Recently added</option></select>
-<button id="filters" aria-controls="extras" aria-expanded="false">Filtreler</button>
-<div id="extras" hidden><select id="mode"></select><button id="random"></button><button id="reset"></button></div>
-<div class="tags" id="tagchips" role="group" aria-label="Tags"></div></div></div>
 
 <main class="wrap">
 <div class="count" id="count">Loading the roster…</div>
