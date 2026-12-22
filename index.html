@@ -77,8 +77,6 @@ button{font:inherit;cursor:pointer}
 .tags{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0 0}
 .tag{height:36px;padding:0 12px;flex-shrink:0;white-space:nowrap;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px}
 #tagchips{flex:1 1 100%}
-.unp{margin-left:auto;border-style:dashed}
-.unpnote{background:color-mix(in srgb,var(--wine) 10%,transparent);border-left:4px solid var(--wine);padding:10px 14px;border-radius:8px;margin-bottom:10px;color:var(--ink);font-size:15px}
 .tag[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
 main{padding-block:24px 64px}
 .count{color:var(--mute);font-size:14px;margin:4px 0 16px}
@@ -257,7 +255,6 @@ h3 button.open,h3 .open{font-family:"Warstar Banner","Pirata One",Georgia,serif 
 #tagchips{padding:0;gap:clamp(6px,1.6vw,24px);align-items:center}
 #tagchips .tag{padding:0 5px;color:#decac1;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;height:42px}
 #tagchips .tag:is(:hover,[aria-pressed=true]){color:#ffda91;border-color:#e8c78c}
-#tagchips #hexbtn{margin-left:auto;padding-left:20px;border-left:1px solid #67494a}
 .tools button:hover,.personal button[aria-pressed=true],#filters[aria-expanded=true]{border-color:#e8c78c!important;color:#ffda91!important}
 #extras,.personal{display:flex;gap:8px;flex-wrap:wrap;width:100%}
 #extras[hidden]{display:none}
@@ -269,7 +266,6 @@ h3 button.open,h3 .open{font-family:"Warstar Banner","Pirata One",Georgia,serif 
 html{scroll-padding-top:130px}
 @media(max-width:980px){
 #tagchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:12px}
-#tagchips #hexbtn{margin-left:10px}
 .tiers #ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
@@ -320,9 +316,9 @@ html{scroll-padding-top:130px}
 <div style="--c:var(--indie)"><h3>Indie</h3><p>An independent studio, usually under about 30 people, funding its own work or with a small publisher.</p></div>
 <div style="--c:var(--aa)"><h3>AA</h3><p>Established mid-size studios with real budgets and often a mid-tier publisher behind them.</p></div>
 <div style="--c:var(--aaa)"><h3>AAA</h3><p>Large studios and major publishers. Every Total War sits here.</p></div>
-<p style="grid-column:1/-1"><b>What makes the list.</b> A game needs two halves: a campaign or development layer (a map, a company, a kingdom or a run to grow) and battles. In those battles you manoeuvre large bodies of troops, such as regiments, blocks and lines. You don't click single units one by one like a classic RTS, and you don't right-click a hero to run like a MOBA. Base-building RTS games stay out, and turn-based hex wargames sit apart in their own Hex &amp; Counter tab. Pure battle sandboxes get their own Sandbox tag.</p>
+<p style="grid-column:1/-1"><b>What makes the list.</b> The collection focuses on campaigns and large-scale battles. It also covers base-building RTS, squad tactics and turn-based wargames.</p>
 <p style="grid-column:1/-1">Tier is set by team size first and budget second, because budgets are rarely public. Things like publisher backing or AI-assisted development are tags, not tiers, so they can sit on any game.</p>
-<p style="grid-column:1/-1">Each game also gets one setting: Antiquity (Bronze Age, Greece, Rome, Alexander and the ancient world), Historical (medieval and gunpowder eras, up to the First World War), Militaristic (the First World War and later), Fantasy, or Sci-Fi. Battle simulators where you set up the fight yourself, across any era, get Sandbox instead, and turn-based hex wargames with a campaign go to the Hex &amp; Counter tab.</p>
+<p style="grid-column:1/-1">Choose a setting, Sandbox for custom battles or Hex &amp; Counter for hex-based wargames. All shows the full catalog.</p>
 </div></section>
 <section class="submit" id="submit"><div class="wrap">
 <div><h2>Submit your game</h2><p>Making or playing a March &amp; Battle game we haven't listed? Fill in a short form with its name and a link (Steam, itch.io or its own site). Every submission is reviewed against our rules before it joins the radar.</p><p class="cta2"><a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSdScSpvs2Puj5_1tVHpbvLhGFI7IWnqNSCHYuJxeeCUI5TRIw/viewform">Submit your game</a></p></div>
@@ -343,17 +339,15 @@ const TIERS=[
  {k:'aaa',n:'AAA',d:'Major studios',c:'var(--aaa)'}];
 const T=Object.fromEntries(TIERS.map(t=>[t.k,t]));
 const $=id=>document.getElementById(id);
-const PAGE_TR={".mainnav a[href=\"#about\"]": "Hakkında", ".mainnav a[target]": "Oyununu Gönder", ".mainnav a[href=\"#contact\"]": "İletişim", ".feed .fm figcaption": "<b>Kampanya</b><span>Harita üzerinde sefer, inşa ve yönetim.</span>", ".feed .fb figcaption": "<b>Taktik Savaş</b><span>Gerçek zamanlı, büyük birliklerle manevra.</span>", ".ribbon": "Mutfağa göre sıralandı", ".mtext": "<p class=\"eyebrow\">Neden March &amp; Battle? <i></i></p>\n<h2>Haritada sefere çık. Nizam ve manevrayla savaş. Krallıklara önderlik et.</h2>\n<p>Bunlar bir zamanlar sevdiğimiz, bugün hâlâ sevdiğimiz ve yıllarca sevmeyi umduğumuz oyunlar.</p>\n<p>Teknoloji kapıları açtı; artık dünyanın her köşesinden yeni oyunlar geliyor: kimi küçük, kimi büyük, kimi devasa. Biz oyuncular, savaş ve strateji oyunlarının tutkunları, birbirimizi her zaman bulabilmeliyiz. Bu oyunlar hiçbir zaman yalnızca kazanmakla ilgili olmadı. Yazdığımız hikâyeler ve edindiğimiz dostlarla ilgiliydi.</p>\n<p>Yine de ne zaman kampanya ve manevra oyunu arasam, onu bulmak her türden daha zor. Bizim zevkimize oturan sağlam bir etiket yok.</p>\n<p class=\"big\">RTS değil. 4X değil. Grand strateji değil. Peki o zaman ne?</p>\n<p>Bu türü tanımlamaya çalışan ama hiçbir zaman ana akım olamayan bütün oyunları tek şemsiye altında toplayan türe bir isim koyayım:</p>\n<p class=\"name\">March &amp; Battle.</p>", ".about .wrap": "<h2>Mutfağı nasıl sıralıyoruz</h2>\n<div style=\"--c:var(--garage)\"><h3>Garage</h3><p>Tek bir geliştirici ya da yanında bir ila üç arkadaşı olan tek geliştirici. Arkasında bir stüdyo yok. Pazarlamada bir yayıncı yardım edebilir; oyun yine de ev yapımı.</p></div>\n<div style=\"--c:var(--indie)\"><h3>Indie</h3><p>Bağımsız bir stüdyo, genelde 30 kişinin altında; işini kendisi finanse ediyor ya da küçük bir yayıncıyla çalışıyor.</p></div>\n<div style=\"--c:var(--aa)\"><h3>AA</h3><p>Gerçek bütçesi olan, çoğu zaman arkasında orta ölçekli bir yayıncı bulunan köklü, orta büyüklükte stüdyolar.</p></div>\n<div style=\"--c:var(--aaa)\"><h3>AAA</h3><p>Büyük stüdyolar ve büyük yayıncılar. Bütün Total War oyunları burada.</p></div>\n<p style=\"grid-column:1/-1\"><b>Listeye ne girer?</b> Bir oyunun iki yarısı olmalı: bir kampanya ya da gelişim katmanı (büyütülecek bir harita, bir bölük, bir krallık ya da bir sefer) ve savaşlar. O savaşlarda alaylar, bloklar ve hatlar gibi büyük asker kütlelerini manevra ettirirsin. Klasik bir RTS gibi birimleri tek tek tıklamazsın, bir MOBA gibi kahramana sağ tıklayıp koşturmazsın. Üs kurmalı RTS oyunları dışarıda kalır; sıra tabanlı hex savaş oyunları kendi Hex &amp; Counter sekmesinde ayrı durur. Saf savaş sandbox'ları da kendi Sandbox etiketini alır.</p>\n<p style=\"grid-column:1/-1\">Kademe önce ekip büyüklüğüne, sonra bütçeye göre belirlenir, çünkü bütçeler nadiren açıklanır. Yayıncı desteği ya da yapay zekâ destekli geliştirme gibi şeyler kademe değil etikettir; her oyunda olabilir.</p>\n<p style=\"grid-column:1/-1\">Her oyun bir de tek bir dönem etiketi alır: Antik Çağ (Tunç Çağı, Yunan, Roma, İskender ve antik dünya), Tarihî (Orta Çağ ve barut çağları, Birinci Dünya Savaşı'na kadar), Askerî (Birinci Dünya Savaşı ve sonrası), Fantastik ya da Bilim Kurgu. Savaşı kendin kurduğun, her çağdan savaş simülatörleri bunun yerine Sandbox alır; kampanyası olan sıra tabanlı hex savaş oyunları da Hex &amp; Counter sekmesine gider.</p>", "#submit .wrap > div:first-child": "<h2>Oyununu gönder</h2><p>Listemizde olmayan bir March &amp; Battle oyunu mu yapıyorsun ya da oynuyorsun? Adını ve bir bağlantısını (Steam, itch.io ya da kendi sitesi) kısa bir forma yaz. Her başvuru radara girmeden önce kurallarımıza göre incelenir.</p><p class=\"cta2\"><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSdScSpvs2Puj5_1tVHpbvLhGFI7IWnqNSCHYuJxeeCUI5TRIw/viewform\">Oyununu gönder</a></p>", "#contact": "<h2>İletişim</h2><p>Fatwood Games tarafından yürütülüyor.</p><ul class=\"clinks\"><li>E-posta: <a target=\"_blank\" rel=\"noopener\" href=\"mailto:fatskywoodsky@fatwoodgames.com\">fatskywoodsky@fatwoodgames.com</a></li><li>itch.io: <a href=\"https://fatskywoodsky.itch.io\" target=\"_blank\" rel=\"noopener\">fatskywoodsky.itch.io</a></li></ul>", "footer .wrap": "Burada toplamak, oyunları satın almak değil radarına almak demek. Kapak görselleri ve ekran görüntüleri her oyunun Steam sayfasından gelir ve yapımcılarına aittir. Yeni bulunan oyunlar düzenli olarak taranır ve yayına girmeden önce elle kontrol edilir."};
+const PAGE_TR={".mainnav a[href=\"#about\"]": "Hakkında", ".mainnav a[target]": "Oyununu Gönder", ".mainnav a[href=\"#contact\"]": "İletişim", ".feed .fm figcaption": "<b>Kampanya</b><span>Harita üzerinde sefer, inşa ve yönetim.</span>", ".feed .fb figcaption": "<b>Taktik Savaş</b><span>Gerçek zamanlı, büyük birliklerle manevra.</span>", ".ribbon": "Mutfağa göre sıralandı", ".mtext": "<p class=\"eyebrow\">Neden March &amp; Battle? <i></i></p>\n<h2>Haritada sefere çık. Nizam ve manevrayla savaş. Krallıklara önderlik et.</h2>\n<p>Bunlar bir zamanlar sevdiğimiz, bugün hâlâ sevdiğimiz ve yıllarca sevmeyi umduğumuz oyunlar.</p>\n<p>Teknoloji kapıları açtı; artık dünyanın her köşesinden yeni oyunlar geliyor: kimi küçük, kimi büyük, kimi devasa. Biz oyuncular, savaş ve strateji oyunlarının tutkunları, birbirimizi her zaman bulabilmeliyiz. Bu oyunlar hiçbir zaman yalnızca kazanmakla ilgili olmadı. Yazdığımız hikâyeler ve edindiğimiz dostlarla ilgiliydi.</p>\n<p>Yine de ne zaman kampanya ve manevra oyunu arasam, onu bulmak her türden daha zor. Bizim zevkimize oturan sağlam bir etiket yok.</p>\n<p class=\"big\">RTS değil. 4X değil. Grand strateji değil. Peki o zaman ne?</p>\n<p>Bu türü tanımlamaya çalışan ama hiçbir zaman ana akım olamayan bütün oyunları tek şemsiye altında toplayan türe bir isim koyayım:</p>\n<p class=\"name\">March &amp; Battle.</p>", ".about .wrap": "<h2>Mutfağı nasıl sıralıyoruz</h2>\n<div style=\"--c:var(--garage)\"><h3>Garage</h3><p>Tek bir geliştirici ya da yanında bir ila üç arkadaşı olan tek geliştirici. Arkasında bir stüdyo yok. Pazarlamada bir yayıncı yardım edebilir; oyun yine de ev yapımı.</p></div>\n<div style=\"--c:var(--indie)\"><h3>Indie</h3><p>Bağımsız bir stüdyo, genelde 30 kişinin altında; işini kendisi finanse ediyor ya da küçük bir yayıncıyla çalışıyor.</p></div>\n<div style=\"--c:var(--aa)\"><h3>AA</h3><p>Gerçek bütçesi olan, çoğu zaman arkasında orta ölçekli bir yayıncı bulunan köklü, orta büyüklükte stüdyolar.</p></div>\n<div style=\"--c:var(--aaa)\"><h3>AAA</h3><p>Büyük stüdyolar ve büyük yayıncılar. Bütün Total War oyunları burada.</p></div>\n<p style=\"grid-column:1/-1\"><b>Listeye ne girer?</b> Arşivin odağında seferler ve büyük ölçekli meydan savaşları var. Üs kurmalı strateji oyunları, manga taktikleri ve sıra tabanlı savaş oyunları da katalogda yer alıyor.</p>\n<p style=\"grid-column:1/-1\">Kademe önce ekip büyüklüğüne, sonra bütçeye göre belirlenir, çünkü bütçeler nadiren açıklanır. Yayıncı desteği ya da yapay zekâ destekli geliştirme gibi şeyler kademe değil etikettir; her oyunda olabilir.</p>\n<p style=\"grid-column:1/-1\">Döneme veya temaya göre seçim yapabilirsin. Kendi savaşını kurmak için Sandbox, altıgen haritalı savaş oyunları için Hex &amp; Counter etiketini seç. Tümü bütün kataloğu gösterir.</p>", "#submit .wrap > div:first-child": "<h2>Oyununu gönder</h2><p>Listemizde olmayan bir March &amp; Battle oyunu mu yapıyorsun ya da oynuyorsun? Adını ve bir bağlantısını (Steam, itch.io ya da kendi sitesi) kısa bir forma yaz. Her başvuru radara girmeden önce kurallarımıza göre incelenir.</p><p class=\"cta2\"><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSdScSpvs2Puj5_1tVHpbvLhGFI7IWnqNSCHYuJxeeCUI5TRIw/viewform\">Oyununu gönder</a></p>", "#contact": "<h2>İletişim</h2><p>Fatwood Games tarafından yürütülüyor.</p><ul class=\"clinks\"><li>E-posta: <a target=\"_blank\" rel=\"noopener\" href=\"mailto:fatskywoodsky@fatwoodgames.com\">fatskywoodsky@fatwoodgames.com</a></li><li>itch.io: <a href=\"https://fatskywoodsky.itch.io\" target=\"_blank\" rel=\"noopener\">fatskywoodsky.itch.io</a></li></ul>", "footer .wrap": "Burada toplamak, oyunları satın almak değil radarına almak demek. Kapak görselleri ve ekran görüntüleri her oyunun Steam sayfasından gelir ve yapımcılarına aittir. Yeni bulunan oyunlar düzenli olarak taranır ve yayına girmeden önce elle kontrol edilir."};
 const UI={tr:{tiers:{garage:'Tek kişi ya da birkaç arkadaş',indie:'Bağımsız stüdyolar',aa:'Orta ölçekli stüdyolar',aaa:'Büyük stüdyolar'},
  all:'Tümü',search:'Oyun, stüdyo ya da dönem ara',sort:['Kademeye göre','En yeniler önce','İsme göre A–Z'],
- tags:{Antiquity:'Antik Çağ',Historical:'Tarihî',Militaristic:'Askerî',Fantasy:'Fantastik','Sci-Fi':'Bilim Kurgu',Sandbox:'Sandbox',Hexgrid:'Hex & Counter',Counters:'Klasik sayaç',Unplaced:'Sınırdakiler'},
+ tags:{Antiquity:'Antik Çağ',Historical:'Tarihî',Militaristic:'Askerî',Fantasy:'Fantastik','Sci-Fi':'Bilim Kurgu',Sandbox:'Sandbox',Hexgrid:'Hex & Counter',Counters:'Klasik sayaç'},
  status:{Released:'Çıktı','Early Access':'Erken Erişim',Upcoming:'Yakında','Playable in browser':'Tarayıcıda oynanabilir'},
  team:{'Large studio':'Büyük stüdyo','Mid-size studio':'Orta ölçekli stüdyo','Small studio':'Küçük stüdyo','Solo developer':'Tek geliştirici',Studio:'Stüdyo','Team size not public':'Ekip büyüklüğü açıklanmamış'},
  link:{Website:'Web sitesi','Browser preview':'Tarayıcı önizlemesi','Play in browser':'Tarayıcıda oyna'},
- unpnote:'<b>Sınırdakiler.</b> Seferin kıyısında duran oyunlar. Bunlar üzerine çok gidip geldik ve ana listeye almadık; yine de her biri bir göz atmaya değecek kadar o tadı taşıyor. Her kart neden sınırda kaldığını anlatıyor.',
  count:(n,m,u)=>u?`${m} sınırdaki oyundan ${n} tanesi`:`Radardaki ${m} oyundan ${n} tanesi`,
- hexnote:'<b>Hex & Counter.</b> Kampanyası olan sıra tabanlı hex savaş oyunları. Savaşları gerçek zamanlı değil, bu yüzden ana listenin dışında kendi sekmelerinde duruyorlar; ama altıgen haritada birlik sürmeyi seven için hepsi March & Battle ruhunu taşıyor.',hexcount:(n,m)=>`${m} Hex & Counter oyunundan ${n} tanesi`,
- empty:'Henüz eşleşen bir şey yok. Daha az filtre dene.',unp:'Sınırda:',why:'Neden sınırda:',pub:'yayıncı',
+ empty:'Henüz eşleşen bir şey yok. Daha az filtre dene.',pub:'yayıncı',
  steam:'Steam sayfası',trailers:'Fragmanları izle',reddit:'Reddit sohbetleri',trailer:'Fragman',shot:'ekran görüntüsü',fail:'Oyun listesi yüklenemedi.',loading:'Liste yükleniyor…'}};
 const PAGE_EN={};
 let lang=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en')return q;const s=localStorage.getItem('mb-lang');if(s)return s}catch(e){}
@@ -361,7 +355,7 @@ let lang=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q
  try{if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Istanbul')return 'tr'}catch(e){}return 'en'})();
 const TRX=()=>lang==='tr'?UI.tr:null;
 const tl=(grp,v)=>{const x=TRX();return x&&x[grp]&&x[grp][v]||(grp==='tags'&&v==='Hexgrid'?'Hex & Counter':grp==='tags'&&v==='Counters'?'Classic counters':v)};
-const gb=g=>lang==='tr'&&g.blurb_tr||g.blurb, gw=g=>lang==='tr'&&g.why_tr||g.why;
+const gb=g=>lang==='tr'&&g.blurb_tr||g.blurb;
 const GF={'â':'a','Â':'A','î':'i','Î':'İ','û':'u','Û':'U','’':"'",'‘':"'",'“':'"','”':'"','…':'...','—':'–','×':'x'};
 function fixGlyphs(root){const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement&&n.parentElement.closest('script,style'))continue;const t=n.nodeValue;if(/[âÂîÎûÛ’‘“”…—×]/.test(t))n.nodeValue=t.replace(/[âÂîÎûÛ’‘“”…—×]/g,c=>GF[c])}}
 function applyStatic(){
@@ -373,8 +367,7 @@ function applyStatic(){
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let all=[],games=[],hexg=[],tier='all',tags=new Set(),unp=false,hex=false;
-const isHex=g=>g.tags.includes('Hexgrid');
+let all=[],games=[],tier='all',tags=new Set();
 const cover=g=>`<div class="cover"><em>${esc(g.name)}</em>${g.img?`<img alt="" loading="lazy" src="${esc(g.img)}" onerror="this.remove()">`:''}</div>`;
 const ICO={Counters:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7 9l4 4M11 9l-4 4M14 9h3M14 13h3M8 17h8"/>',Antiquity:'<path d="M4 13c0-5 3-9 8-9s8 4 8 9H4z"/><path d="M12 4V1M8 13v6h8v-6"/>',Historical:'<path d="M3 21V9h3V6h3v3h6V6h3v3h3v12z"/><path d="M10 21v-5h4v5"/>',Militaristic:'<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',Fantasy:'<path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4 1.5-7.5L3 9l6.5-.5z"/>','Sci-Fi':'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/>',Hexgrid:'<path d="M12 2l8 4.6v9.2L12 20.4 4 15.8V6.6z"/><path d="M12 7l4 2.3v4.6L12 16.2 8 13.9V9.3z"/>',Sandbox:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',Unplaced:'<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/>'};
 const ico=k=>ICO[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`:'';
@@ -395,16 +388,16 @@ function ladder(){
 function chips(){
  libraryControls();
  for(const b of $('ladder').children)b.setAttribute('aria-pressed',b.dataset.t===tier);
- const counts={};(hex?hexg:unp?all.filter(g=>g.unplaced):games).forEach(g=>g.tags.forEach(x=>counts[x]=(counts[x]||0)+1));
- const top=['Counters','Antiquity','Historical','Militaristic','Fantasy','Sci-Fi','Sandbox'].filter(k=>counts[k]);
- $('tagchips').innerHTML='<button class="tag" id="allthemes" aria-pressed="'+(!tags.size&&!hex&&!unp)+'">'+tr('Tümü','All')+'</button>'+top.map(x=>`<button class="tag" data-g="${esc(x)}" title="${counts[x]}" aria-pressed="${tags.has(x)}">${esc(tl('tags',x))}</button>`).join('')+`<button class="tag" id="hexbtn" title="${hexg.length}" aria-pressed="${hex}">Hex &amp; Counter</button><button class="tag" id="unpbtn" title="${all.filter(g=>g.unplaced).length}" aria-pressed="${unp}">${tl('tags','Unplaced')}</button>`;
+ const counts={};games.forEach(g=>g.tags.forEach(x=>counts[x]=(counts[x]||0)+1));
+ const top=['Antiquity','Historical','Militaristic','Fantasy','Sci-Fi','Sandbox','Hexgrid'].filter(k=>counts[k]);
+ $('tagchips').innerHTML='<button class="tag" id="allthemes" aria-pressed="'+(!tags.size)+'">'+tr('Tümü','All')+'</button>'+top.map(x=>`<button class="tag" data-g="${esc(x)}" title="${counts[x]}" aria-pressed="${tags.has(x)}">${esc(tl('tags',x))}</button>`).join('');
 }
 function card(g,inTier){const t=T[g.tier];
  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(g.name+' trailer');
  return `<article class="card" style="--c:${t.c}" data-id="${esc(g.id)}"><div style="position:relative">${cover(g)}<span class="pill">${esc(tl('status',g.status))}</span></div><div class="body">
  ${inTier?'':`<div><span class="badge">${t.n}</span></div>`}
  <h3><button type="button" class="open">${esc(g.name)}</button></h3><div class="meta">${esc(g.dev)} · ${esc(tl('team',g.team))}${yr(g)?' · '+esc(yr(g)):''}</div>
- <p class="d">${esc(gb(g))}</p>${g.why?`<p class="meta"><b>${lang==='tr'?UI.tr.unp:'Unplaced:'}</b> ${esc(gw(g))}</p>`:''}</div>
+ <p class="d">${esc(gb(g))}</p></div>
  <div class="cta">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">Steam</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(tl('link',g.urlLabel||'Website'))}</a>`:''}<a href="${yt}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.trailer:'Trailer'}</a></div></article>`}
 const tr=(a,b)=>lang==='tr'?a:b;
 let visible=[],profile={},localOK=true;
@@ -429,7 +422,7 @@ $('filters').onclick=()=>{
 }
 $('mode').onchange=render;
 $('random').onclick=()=>{if(visible.length)open(visible[Math.floor(Math.random()*visible.length)].id)};
-$('reset').onclick=()=>{tier='all';hex=unp=false;tags.clear();$('mode').value=$('q').value='';$('sort').value='tier';chips();render()};
+$('reset').onclick=()=>{tier='all';tags.clear();$('mode').value=$('q').value='';$('sort').value='tier';chips();render()};
 $('dlg').addEventListener('close',()=>{if($('mode').value)render()});
 function personal(g){
  const p=profile[g.id];p.seen=true;
@@ -447,14 +440,14 @@ function personal(g){
 }
 function render(){
  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
- const src=unp?all.filter(g=>g.unplaced):hex?hexg:games;
+ const src=games;
  let L=src.filter(g=>(tier==='all'||g.tier===tier)&&[...tags].every(x=>g.tags.includes(x))&&(!q||[g.name,g.dev,g.publisher,g.blurb,g.blurb_tr,...g.tags,...g.tags.map(x=>tl('tags',x))].join(' ').toLowerCase().includes(q)));
  const mode=$('mode').value;
  if(mode)L=L.filter(g=>mode==='fresh'?!profile[g.id].seen:!!profile[g.id][mode]);
  visible=L;$('random').disabled=!L.length;
  $('filters').textContent=tr('Filtreler','Filters')+(tier==='all'?'':' · '+T[tier].n)+(mode?' •':'');
 
- $('count').innerHTML=hex?`<div class="unpnote">${lang==='tr'?UI.tr.hexnote:'<b>Hex &amp; Counter.</b> Turn-based hex wargames with a campaign. Their battles are not real time, so they sit in their own tab outside the main list, but for anyone who loves pushing counters across a hex map they carry the March &amp; Battle spirit.'}</div>`:unp&&lang==='tr'?`<div class="unpnote">${UI.tr.unpnote}</div>`:unp?`<div class="unpnote"><b>Unplaced.</b> Games that stand at the edge of the march. We went back and forth on these and kept them off the main list, yet each carries enough of the flavour to earn a look. Every card tells you why it stayed on the border.</div>`:'';
+ $('count').textContent='';
  $('count').insertAdjacentText('beforeend',L.length+(L.length===src.length?'':' / '+src.length)+tr(' oyun',' games')+(mode?' · '+$('mode').selectedOptions[0].textContent:''));
  if(!L.length){$('list').innerHTML=`<div class="empty">${lang==='tr'?UI.tr.empty:'Nothing matches yet. Try fewer filters.'}</div>`;return}
  if(s==='tier'){
@@ -472,7 +465,7 @@ function open(id){const g=all.find(x=>x.id===id);if(!g)return;const t=T[g.tier];
  $('dlg').innerHTML=`<div style="position:relative"><button class="x" aria-label="Close">×</button>${cover(g)}</div>
  <div class="dbody"><div><span class="badge">${t.n}</span><span class="st">${esc(tl('status',g.status))}</span></div><h2>${esc(g.name)}</h2>
  <div class="meta">${esc(g.dev)} · ${esc(tl('team',g.team))}${g.publisher?(lang==='tr'?' · '+UI.tr.pub+': ':' · published by ')+esc(g.publisher):''}${yr(g)?' · '+esc(yr(g)):''}</div>
- <p style="margin:0">${esc(gb(g))}</p>${g.why?`<div class="unpnote"><b>${lang==='tr'?UI.tr.why:"Why it's unplaced:"}</b> ${esc(gw(g))}</div>`:''}${(g.shots||[]).length?`<div class="shots">${g.shots.map(x=>`<img alt="${lang==='tr'?esc(g.name)+' '+UI.tr.shot:'Screenshot of '+esc(g.name)}" loading="lazy" src="${esc(x)}">`).join('')}</div>`:''}<div class="pills">${g.tags.map(x=>`<span>${esc(tl('tags',x))}</span>`).join('')}</div>
+ <p style="margin:0">${esc(gb(g))}</p>${(g.shots||[]).length?`<div class="shots">${g.shots.map(x=>`<img alt="${lang==='tr'?esc(g.name)+' '+UI.tr.shot:'Screenshot of '+esc(g.name)}" loading="lazy" src="${esc(x)}">`).join('')}</div>`:''}<div class="pills">${g.tags.map(x=>`<span>${esc(tl('tags',x))}</span>`).join('')}</div>
  <div class="links">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">${lang==='tr'?UI.tr.steam:'Steam page'}</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(tl('link',g.urlLabel||'Website'))}</a>`:''}<a class="alt" href="${yt}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.trailers:'Watch trailers'}</a><a class="alt" href="${rd}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.reddit:'Reddit talk'}</a></div></div>`;
  personal(g); $('dlg').showModal();
 }
@@ -481,9 +474,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.cta a'))return;
  const c=e.target.closest('.card');if(c)return open(c.dataset.id);
  const ch=e.target.closest('.rung[data-t]');if(ch){tier=tier===ch.dataset.t?'all':ch.dataset.t;chips();render();document.querySelector('.tools').scrollIntoView({block:'nearest'});return}
- if(e.target.closest('#allthemes')){tags.clear();hex=unp=false;chips();render();return}
- if(e.target.closest('#unpbtn')){unp=!unp;hex=false;tags.clear();chips();render();return}
- if(e.target.closest('#hexbtn')){hex=!hex;unp=false;tags.clear();chips();render();return}
+ if(e.target.closest('#allthemes')){tags.clear();chips();render();return}
  const tg=e.target.closest('[data-g]');if(tg){const x=tg.dataset.g;const active=tags.has(x);tags.clear();if(!active)tags.add(x);chips();render();return}
  if(e.target.closest('.x')||e.target===$('dlg'))$('dlg').close();
 });
@@ -493,7 +484,7 @@ addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#list',games.map(g=>({Game:g.name,Tier:T[g.tier].n,Developer:g.dev,Team:g.team,Year:yr(g),Status:g.status,Setting:g.tags.join(', '),About:g.blurb,Steam:g.steam?`https://store.steampowered.com/app/${g.steam}/`:''}))));
 {let busy=false;const mo=new MutationObserver(()=>{if(busy)return;busy=true;fixGlyphs();mo.takeRecords();busy=false});mo.observe(document.body,{subtree:true,childList:true,characterData:true});fixGlyphs()}
 applyStatic();if(lang==='tr')$('count').textContent=UI.tr.loading;
-fetch('games.json').then(r=>r.json()).then(d=>{all=d;const now=Date.now();for(const g of d)profile[g.id]??={added:now};saveLibrary();games=d.filter(g=>!g.unplaced&&!isHex(g));hexg=d.filter(g=>!g.unplaced&&isHex(g));ladder();chips();render();route()}).catch(()=>{$('count').textContent=lang==='tr'?UI.tr.fail:'Could not load the game list.'});
+fetch('games.json').then(r=>r.json()).then(d=>{all=d;const now=Date.now();for(const g of d)profile[g.id]??={added:now};saveLibrary();games=d;ladder();chips();render();route()}).catch(()=>{$('count').textContent=lang==='tr'?UI.tr.fail:'Could not load the game list.'});
 }
 </script>
 </body>
