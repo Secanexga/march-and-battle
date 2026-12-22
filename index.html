@@ -201,11 +201,10 @@ footer .wrap{padding-block:20px;font-size:14px;opacity:.75}
 .split span{position:absolute;bottom:40%;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:clamp(26px,3.4vw,46px);letter-spacing:.12em;text-transform:uppercase;color:#f3e6cf;text-shadow:0 3px 14px #000;z-index:1;opacity:.9}
 .split .map span{left:6%}.split .bat span{right:6%}
 .wrap.landing{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:28px 40px;max-width:760px}
-.feed{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,48px);width:min(100%,620px);margin:14px auto -34px;z-index:3}
-.feed figure{margin:0;position:relative}.feed img{display:block;width:100%;height:auto;aspect-ratio:9/5;object-fit:cover;border-radius:10px;border:1px solid #e0a95b88;box-shadow:0 12px 30px #000a}
+.feed{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,48px);width:min(100%,620px);margin:14px auto clamp(-44px,-6vw,-20px);z-index:3}
+.feed figure{margin:0;position:relative}.feed img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;border-radius:10px;border:1px solid #e0a95b88;box-shadow:0 12px 30px #000a}
 .feed figcaption{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);font-family:Cinzel,Georgia,serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#2a080d;background:#e0a95b;padding:2px 10px;border-radius:4px;white-space:nowrap}
-.feed .arrows{grid-column:1/-1;width:100%;height:clamp(50px,9vw,80px);overflow:visible;margin-top:4px}
-.feed .arrows path{fill:none;stroke:#e0a95b;stroke-width:3;stroke-dasharray:7 6;marker-end:url(#ah);vector-effect:non-scaling-stroke}
+.feed .arrows{grid-column:1/-1;width:100%;height:auto;display:block;margin-top:2px}
 .boxlogo{width:clamp(170px,22vw,280px);height:auto;filter:drop-shadow(0 16px 30px #000c)}
 .landing h1{font-size:clamp(30px,4vw,52px);color:#f3e6cf;margin:6px 0 14px;text-shadow:0 3px 16px #000}
 .landing .lead{font-size:18px;margin:0 0 8px;opacity:.95;text-shadow:0 2px 10px #000}
@@ -247,7 +246,7 @@ h3 button.open,h3 .open{font-family:"Pirata One",Cinzel,Georgia,serif !important
 <section class="hero">
 <div class="split" aria-hidden="true"><div class="half map"></div><div class="half bat"></div></div>
 <div class="wrap landing">
-<div class="feed" aria-hidden="true"><figure class="fm"><img src="img/feed-march.jpg" alt="" width="720" height="400"><figcaption>March</figcaption></figure><figure class="fb"><img src="img/feed-battle.jpg" alt="" width="720" height="400"><figcaption>Battle</figcaption></figure><svg class="arrows" viewBox="0 0 400 90" preserveAspectRatio="none"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0a95b"/></marker></defs><path d="M100 2 C100 50 165 45 178 88" /><path d="M300 2 C300 50 235 45 222 88" /></svg></div>
+<div class="feed" aria-hidden="true"><figure class="fm"><img src="img/feed-march.jpg" alt="" width="720" height="400"></figure><figure class="fb"><img src="img/feed-battle.jpg" alt="" width="720" height="400"></figure><svg class="arrows" viewBox="0 0 400 80" aria-hidden="true"><g fill="none" stroke="#e0a95b" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"><path d="M100 4 C100 40 150 44 172 64"/><path d="M300 4 C300 40 250 44 228 64"/></g><g fill="#e0a95b"><path d="M181 74 L164 70 L176 58 Z"/><path d="M219 74 L236 70 L224 58 Z"/></g></svg></div>
 <img class="boxlogo" src="img/box.png" alt="" width="560" height="560">
 <h1>March &amp; Battle Collective</h1>
 <p class="lead">A curated radar for games with two halves:</p>
