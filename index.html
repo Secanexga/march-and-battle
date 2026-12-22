@@ -248,6 +248,42 @@ body{font-size:19px}
 @media(max-width:1000px){.manifesto .wrap{grid-template-columns:minmax(0,1fr)}.manifesto p{font-size:19px}}
 h3 button.open,h3 .open{font-family:"Warstar Banner","Pirata One",Georgia,serif !important;font-size:inherit}
 .langbtn{font:600 13px Inter,sans-serif !important;letter-spacing:.08em;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:3px 9px;cursor:pointer;opacity:.85}.langbtn:hover{opacity:1;background:#ffffff1a}
+
+.tools{position:sticky;top:0;background:#211216;border-block:1px solid #594039}
+.tools .wrap{padding-block:10px;gap:8px}
+.tools #q,.tools select,.tools button:not(.tag),.personal textarea,.personal button{background:#2c191d;color:#f1e7d5;border:1px solid #67494a;border-radius:6px;padding:0 12px;font-size:14px;height:42px;min-width:0}
+.tools #q{padding-left:40px;font-size:16px;background:#321e22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' stroke='%23e8c78c' stroke-width='1.6' fill='none'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") no-repeat 12px center}
+#q::placeholder{color:#c2ada0}
+#tagchips{padding:0;gap:clamp(6px,1.6vw,24px);align-items:center}
+#tagchips .tag{padding:0 5px;color:#decac1;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;height:42px}
+#tagchips .tag:is(:hover,[aria-pressed=true]){color:#ffda91;border-color:#e8c78c}
+#tagchips #hexbtn{margin-left:auto;padding-left:20px;border-left:1px solid #67494a}
+.tools button:hover,.personal button[aria-pressed=true],#filters[aria-expanded=true]{border-color:#e8c78c!important;color:#ffda91!important}
+#extras,.personal{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+#extras[hidden]{display:none}
+.personal{margin:16px 0}
+.personal textarea{width:100%;height:72px;padding:9px;font:inherit}
+.tiers button.rung{text-align:left;color:#f1e7d5;min-width:0}
+.tiers .rung[aria-pressed=true]{border-color:#ffda91;box-shadow:0 0 0 1px #ffda91}
+#ladder:has([aria-pressed=true]) .rung[aria-pressed=false] img{filter:brightness(.62)}
+html{scroll-padding-top:130px}
+@media(max-width:980px){
+#tagchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:12px}
+#tagchips #hexbtn{margin-left:10px}
+.tiers #ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.tools .wrap{padding:6px 12px;gap:4px}
+.tools #q{flex:1 1 0;width:0}
+.tools #filters{padding:0 8px}
+.tools #sort{flex:0 0 42px;width:42px;color:transparent;padding:0;appearance:none;background:#321e22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' stroke='%23e8c78c' stroke-width='1.6' fill='none'%3E%3Cpath d='M6 19V3m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4'/%3E%3C/svg%3E") center no-repeat}
+#sort option{color:#f1e7d5;background:#211216}
+.tiers .rung img.scene{height:84px}
+.tiers .rung b,.tiers .rung>span{padding:8px;font-size:16px}
+.tiers .rung small{display:none}
+.tiers button.rung{column-gap:0}
+#extras{max-height:36vh;overflow:auto}
+}
 </style>
 </head>
 <body>
@@ -267,9 +303,11 @@ h3 button.open,h3 .open{font-family:"Warstar Banner","Pirata One",Georgia,serif 
 </section>
 <div class="tools"><div class="wrap">
 <input type="search" id="q" placeholder="Search games, studios or eras" aria-label="Search">
-<div class="chips" id="tierchips" role="group" aria-label="Tier"></div>
-<select id="sort" aria-label="Sort"><option value="tier">Sort by tier</option><option value="new">Newest first</option><option value="name">Name A–Z</option></select>
-</div><div class="wrap"><div class="tags" id="tagchips" role="group" aria-label="Tags" style="padding-bottom:12px"></div></div></div>
+
+<select id="sort" aria-label="Sort"><option value="tier">Sort by tier</option><option value="new">Newest first</option><option value="name">Name A–Z</option><option value="added">Recently added</option></select>
+<button id="filters" aria-controls="extras" aria-expanded="false">Filtreler</button>
+<div id="extras" hidden><select id="mode"></select><button id="random"></button><button id="reset"></button></div>
+<div class="tags" id="tagchips" role="group" aria-label="Tags"></div></div></div>
 
 <main class="wrap">
 <div class="count" id="count">Loading the roster…</div>
@@ -352,13 +390,14 @@ const scene=k=>{const [a,b,g]=SCN[k];return `<svg class="scene" viewBox="0 0 260
 function ladder(){
  const max=Math.max(...TIERS.map(t=>games.filter(g=>g.tier===t.k).length),1);
  $('ladder').innerHTML=TIERS.map(t=>{const n=games.filter(g=>g.tier===t.k).length;
-  return `<a class="rung" style="--c:${t.c}" href="#${t.k}"><img class="scene" src="img/kitchen-${t.k}.jpg" alt=""><b>${t.n}<small>${td(t)}</small></b><span>${n}</span><div class="bar"><i style="width:${n/max*100}%;background:${t.c}"></i></div></a>`}).join('');
+  return `<button class="rung" style="--c:${t.c}" data-t="${t.k}"><img class="scene" src="img/kitchen-${t.k}.jpg" alt=""><b>${t.n}<small>${td(t)}</small></b><span>${n}</span><div class="bar"><i style="width:${n/max*100}%;background:${t.c}"></i></div></button>`}).join('');
 }
 function chips(){
- $('tierchips').innerHTML=[{k:'all',n:lang==='tr'?UI.tr.all:'All'},...TIERS].map(t=>`<button class="chip" data-t="${t.k}" aria-pressed="${tier===t.k}">${t.n}</button>`).join('');
+ libraryControls();
+ for(const b of $('ladder').children)b.setAttribute('aria-pressed',b.dataset.t===tier);
  const counts={};(hex?hexg:unp?all.filter(g=>g.unplaced):games).forEach(g=>g.tags.forEach(x=>counts[x]=(counts[x]||0)+1));
  const top=['Counters','Antiquity','Historical','Militaristic','Fantasy','Sci-Fi','Sandbox'].filter(k=>counts[k]);
- $('tagchips').innerHTML=top.map(x=>`<button class="tag" data-g="${esc(x)}" aria-pressed="${tags.has(x)}">${ico(x)}${esc(tl('tags',x))} · ${counts[x]}</button>`).join('')+`<button class="tag unp" id="hexbtn" aria-pressed="${hex}">${ico('Hexgrid')}Hex &amp; Counter · ${hexg.length}</button><button class="tag unp" style="margin-left:8px" id="unpbtn" aria-pressed="${unp}">${ico('Unplaced')}${tl('tags','Unplaced')} · ${all.filter(g=>g.unplaced).length}</button>`;
+ $('tagchips').innerHTML='<button class="tag" id="allthemes" aria-pressed="'+(!tags.size&&!hex&&!unp)+'">'+tr('Tümü','All')+'</button>'+top.map(x=>`<button class="tag" data-g="${esc(x)}" title="${counts[x]}" aria-pressed="${tags.has(x)}">${esc(tl('tags',x))}</button>`).join('')+`<button class="tag" id="hexbtn" title="${hexg.length}" aria-pressed="${hex}">Hex &amp; Counter</button><button class="tag" id="unpbtn" title="${all.filter(g=>g.unplaced).length}" aria-pressed="${unp}">${tl('tags','Unplaced')}</button>`;
 }
 function card(g,inTier){const t=T[g.tier];
  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(g.name+' trailer');
@@ -367,18 +406,62 @@ function card(g,inTier){const t=T[g.tier];
  <h3><button type="button" class="open">${esc(g.name)}</button></h3><div class="meta">${esc(g.dev)} · ${esc(tl('team',g.team))}${yr(g)?' · '+esc(yr(g)):''}</div>
  <p class="d">${esc(gb(g))}</p>${g.why?`<p class="meta"><b>${lang==='tr'?UI.tr.unp:'Unplaced:'}</b> ${esc(gw(g))}</p>`:''}</div>
  <div class="cta">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">Steam</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(tl('link',g.urlLabel||'Website'))}</a>`:''}<a href="${yt}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.trailer:'Trailer'}</a></div></article>`}
+const tr=(a,b)=>lang==='tr'?a:b;
+let visible=[],profile={},localOK=true;
+try{profile=JSON.parse(localStorage.getItem('mb-library-v1')||'{}')||{}}catch{localOK=false}
+function saveLibrary(){
+ try{localStorage.setItem('mb-library-v1',JSON.stringify(profile))}
+ catch{localOK=false}
+ if($('storage'))$('storage').textContent=localOK?tr('Bu tarayıcıda saklanır','Saved in this browser'):tr('Kaydedilemedi · yalnızca bu oturum','Storage unavailable · session only');
+}
+function libraryControls(){
+ const mode=$('mode').value;
+ $('mode').innerHTML=[['',tr('Tüm oyunlar','All games')],['fav',tr('Favorilerim','Favorites')],['later',tr('Daha sonra incele','Review later')],['fresh',tr('İncelemediklerim','Unseen')],['note',tr('Not aldıklarım','With notes')]].map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');
+ $('mode').value=mode;
+ $('random').textContent=tr('Rastgele oyun','Random game');
+ $('reset').textContent=tr('Temizle','Reset');
+ $('sort').options[3].textContent=tr('Son eklenenler (bu cihaz)','Recently added (this device)');
+ for(const [id,label] of Object.entries({mode:tr('Kitaplığım','Library'),sort:tr('Sıralama','Sort'),q:tr('Ara','Search')}))$(id).setAttribute('aria-label',label);
+}
+$('filters').onclick=()=>{
+ $('extras').hidden=!$('extras').hidden;
+ $('filters').setAttribute('aria-expanded',!$('extras').hidden);
+}
+$('mode').onchange=render;
+$('random').onclick=()=>{if(visible.length)open(visible[Math.floor(Math.random()*visible.length)].id)};
+$('reset').onclick=()=>{tier='all';hex=unp=false;tags.clear();$('mode').value=$('q').value='';$('sort').value='tier';chips();render()};
+$('dlg').addEventListener('close',()=>{if($('mode').value)render()});
+function personal(g){
+ const p=profile[g.id];p.seen=true;
+ const box=document.createElement('div');box.className='personal';
+ box.innerHTML='<button data-key="fav">★ '+tr('Favori','Favorite')+'</button><button data-key="later">'+tr('Daha sonra incele','Review later')+'</button><textarea maxlength="5000"></textarea><small id="storage"></small>';
+ $('dlg').querySelector('.links').before(box);
+ for(const b of box.querySelectorAll('button')){
+  const k=b.dataset.key;b.setAttribute('aria-pressed',!!p[k]);
+  b.onclick=()=>{p[k]=!p[k];b.setAttribute('aria-pressed',p[k]);saveLibrary()};
+ }
+ const note=box.querySelector('textarea');
+ note.placeholder=tr('Kişisel notlarım','My notes');note.setAttribute('aria-label',note.placeholder);
+ note.value=p.note||'';note.oninput=()=>{p.note=note.value;saveLibrary()};
+ saveLibrary();
+}
 function render(){
  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
  const src=unp?all.filter(g=>g.unplaced):hex?hexg:games;
  let L=src.filter(g=>(tier==='all'||g.tier===tier)&&[...tags].every(x=>g.tags.includes(x))&&(!q||[g.name,g.dev,g.publisher,g.blurb,g.blurb_tr,...g.tags,...g.tags.map(x=>tl('tags',x))].join(' ').toLowerCase().includes(q)));
+ const mode=$('mode').value;
+ if(mode)L=L.filter(g=>mode==='fresh'?!profile[g.id].seen:!!profile[g.id][mode]);
+ visible=L;$('random').disabled=!L.length;
+ $('filters').textContent=tr('Filtreler','Filters')+(tier==='all'?'':' · '+T[tier].n)+(mode?' •':'');
+
  $('count').innerHTML=hex?`<div class="unpnote">${lang==='tr'?UI.tr.hexnote:'<b>Hex &amp; Counter.</b> Turn-based hex wargames with a campaign. Their battles are not real time, so they sit in their own tab outside the main list, but for anyone who loves pushing counters across a hex map they carry the March &amp; Battle spirit.'}</div>`:unp&&lang==='tr'?`<div class="unpnote">${UI.tr.unpnote}</div>`:unp?`<div class="unpnote"><b>Unplaced.</b> Games that stand at the edge of the march. We went back and forth on these and kept them off the main list, yet each carries enough of the flavour to earn a look. Every card tells you why it stayed on the border.</div>`:'';
- $('count').insertAdjacentText('beforeend',hex?(lang==='tr'?UI.tr.hexcount(L.length,src.length):`${L.length} of ${src.length} Hex & Counter games`):lang==='tr'?UI.tr.count(L.length,src.length,unp):`${L.length} of ${src.length} ${unp?'unplaced':''} games${unp?'':' on the radar'}`);
+ $('count').insertAdjacentText('beforeend',L.length+(L.length===src.length?'':' / '+src.length)+tr(' oyun',' games')+(mode?' · '+$('mode').selectedOptions[0].textContent:''));
  if(!L.length){$('list').innerHTML=`<div class="empty">${lang==='tr'?UI.tr.empty:'Nothing matches yet. Try fewer filters.'}</div>`;return}
  if(s==='tier'){
   $('list').innerHTML=TIERS.map(t=>{const G=L.filter(g=>g.tier===t.k);if(!G.length)return'';
    return `<div class="tierhead" style="--c:${t.c};--k:url(img/kitchen-${t.k}.jpg)" id="sec-${t.k}"><h2>${t.n}</h2><p>${td(t)} · ${G.length}</p></div><div class="grid">${G.map(g=>card(g,1)).join('')}</div>`}).join('');
  }else{
-  L=[...L].sort(s==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.status==='Upcoming')-(a.status==='Upcoming')||(b.year??0)-(a.year??0));
+  L=[...L].sort(s==='added'?(a,b)=>profile[b.id].added-profile[a.id].added:s==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.status==='Upcoming')-(a.status==='Upcoming')||(b.year??0)-(a.year??0));
   $('list').innerHTML=`<div class="grid" style="margin-top:12px">${L.map(g=>card(g)).join('')}</div>`;
  }
 }
@@ -391,25 +474,26 @@ function open(id){const g=all.find(x=>x.id===id);if(!g)return;const t=T[g.tier];
  <div class="meta">${esc(g.dev)} · ${esc(tl('team',g.team))}${g.publisher?(lang==='tr'?' · '+UI.tr.pub+': ':' · published by ')+esc(g.publisher):''}${yr(g)?' · '+esc(yr(g)):''}</div>
  <p style="margin:0">${esc(gb(g))}</p>${g.why?`<div class="unpnote"><b>${lang==='tr'?UI.tr.why:"Why it's unplaced:"}</b> ${esc(gw(g))}</div>`:''}${(g.shots||[]).length?`<div class="shots">${g.shots.map(x=>`<img alt="${lang==='tr'?esc(g.name)+' '+UI.tr.shot:'Screenshot of '+esc(g.name)}" loading="lazy" src="${esc(x)}">`).join('')}</div>`:''}<div class="pills">${g.tags.map(x=>`<span>${esc(tl('tags',x))}</span>`).join('')}</div>
  <div class="links">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">${lang==='tr'?UI.tr.steam:'Steam page'}</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(tl('link',g.urlLabel||'Website'))}</a>`:''}<a class="alt" href="${yt}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.trailers:'Watch trailers'}</a><a class="alt" href="${rd}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.reddit:'Reddit talk'}</a></div></div>`;
- $('dlg').showModal();
+ personal(g); $('dlg').showModal();
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('#langbtn')){lang=lang==='tr'?'en':'tr';try{localStorage.setItem('mb-lang',lang)}catch(x){}applyStatic();if(all.length){ladder();chips();render()}return}
  if(e.target.closest('.cta a'))return;
  const c=e.target.closest('.card');if(c)return open(c.dataset.id);
- const ch=e.target.closest('.chip');if(ch){tier=ch.dataset.t;chips();render();return}
+ const ch=e.target.closest('.rung[data-t]');if(ch){tier=tier===ch.dataset.t?'all':ch.dataset.t;chips();render();document.querySelector('.tools').scrollIntoView({block:'nearest'});return}
+ if(e.target.closest('#allthemes')){tags.clear();hex=unp=false;chips();render();return}
  if(e.target.closest('#unpbtn')){unp=!unp;hex=false;tags.clear();chips();render();return}
  if(e.target.closest('#hexbtn')){hex=!hex;unp=false;tags.clear();chips();render();return}
- const tg=e.target.closest('[data-g]');if(tg){const x=tg.dataset.g;tags.has(x)?tags.delete(x):tags.add(x);chips();render();return}
+ const tg=e.target.closest('[data-g]');if(tg){const x=tg.dataset.g;const active=tags.has(x);tags.clear();if(!active)tags.add(x);chips();render();return}
  if(e.target.closest('.x')||e.target===$('dlg'))$('dlg').close();
 });
 $('q').addEventListener('input',render);$('sort').addEventListener('change',render);
-function route(){const h=location.hash.slice(1);if(T[h]){tier=h;$('sort').value='tier';chips();render();$('tierchips').scrollIntoView({block:'start'})}}
+function route(){const h=location.hash.slice(1);if(T[h]){tier=h;$('sort').value='tier';chips();render();document.querySelector('.tools').scrollIntoView({block:'start'})}}
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#list',games.map(g=>({Game:g.name,Tier:T[g.tier].n,Developer:g.dev,Team:g.team,Year:yr(g),Status:g.status,Setting:g.tags.join(', '),About:g.blurb,Steam:g.steam?`https://store.steampowered.com/app/${g.steam}/`:''}))));
 {let busy=false;const mo=new MutationObserver(()=>{if(busy)return;busy=true;fixGlyphs();mo.takeRecords();busy=false});mo.observe(document.body,{subtree:true,childList:true,characterData:true});fixGlyphs()}
 applyStatic();if(lang==='tr')$('count').textContent=UI.tr.loading;
-fetch('games.json').then(r=>r.json()).then(d=>{all=d;games=d.filter(g=>!g.unplaced&&!isHex(g));hexg=d.filter(g=>!g.unplaced&&isHex(g));ladder();chips();render();route()}).catch(()=>{$('count').textContent=lang==='tr'?UI.tr.fail:'Could not load the game list.'});
+fetch('games.json').then(r=>r.json()).then(d=>{all=d;const now=Date.now();for(const g of d)profile[g.id]??={added:now};saveLibrary();games=d.filter(g=>!g.unplaced&&!isHex(g));hexg=d.filter(g=>!g.unplaced&&isHex(g));ladder();chips();render();route()}).catch(()=>{$('count').textContent=lang==='tr'?UI.tr.fail:'Could not load the game list.'});
 }
 </script>
 </body>
