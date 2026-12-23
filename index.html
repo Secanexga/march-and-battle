@@ -127,7 +127,7 @@ dialog::backdrop{background:#0008}
 .links a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:10px;background:var(--wine);color:var(--bone);text-decoration:none;font-weight:600}
 .links a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;z-index:2}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shots img{width:100%;border-radius:8px;display:block;aspect-ratio:16/9;object-fit:cover}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shots img{width:100%;border-radius:8px;display:block;aspect-ratio:16/9;object-fit:cover}.shots img:only-child{grid-column:1/-1}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
 .pills span{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent)}
 .about{background:var(--wine2);color:var(--bone)}
@@ -478,7 +478,7 @@ function open(id){const g=all.find(x=>x.id===id);if(!g)return;const t=T[g.tier];
  $('dlg').innerHTML=`<div style="position:relative"><button class="x" aria-label="Close">×</button>${cover(g)}</div>
  <div class="dbody"><div><span class="badge">${t.n}</span><span class="st">${esc(tl('status',g.status))}</span></div><h2>${esc(g.name)}</h2>
  <div class="meta">${esc(g.dev)} · ${esc(tl('team',g.team))}${g.publisher?(lang==='tr'?' · '+UI.tr.pub+': ':' · published by ')+esc(g.publisher):''}${yr(g)?' · '+esc(yr(g)):''}</div>
- <p style="margin:0">${esc(gb(g))}</p>${(g.shots||[]).length?`<div class="shots">${g.shots.map(x=>`<img alt="${lang==='tr'?esc(g.name)+' '+UI.tr.shot:'Screenshot of '+esc(g.name)}" loading="lazy" src="${esc(x)}">`).join('')}</div>`:''}<div class="pills">${g.tags.map(x=>`<span>${esc(tl('tags',x))}</span>`).join('')}</div>
+ <p style="margin:0">${esc(gb(g))}</p>${(g.shots||[]).length?`<div class="shots">${g.shots.map(x=>`<img alt="${lang==='tr'?esc(g.name)+' '+UI.tr.shot:'Screenshot of '+esc(g.name)}" loading="lazy" onerror="this.remove()" src="${esc(x)}">`).join('')}</div>`:''}<div class="pills">${g.tags.map(x=>`<span>${esc(tl('tags',x))}</span>`).join('')}</div>
  <div class="links">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">${lang==='tr'?UI.tr.steam:'Steam page'}</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(tl('link',g.urlLabel||'Website'))}</a>`:''}<a class="alt" href="${yt}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.trailers:'Watch trailers'}</a><a class="alt" href="${rd}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.reddit:'Reddit talk'}</a></div></div>`;
  personal(g); $('dlg').showModal();
 }
