@@ -293,6 +293,23 @@ html{scroll-padding-top:130px}
 .tiers button.rung{column-gap:0}
 #extras{max-height:36vh;overflow:auto}
 }
+
+/* Total War mods, listed under AAA */
+.modhead{margin:44px 0 6px;padding-top:16px;border-top:4px solid var(--aaa)}
+.modhead h2{font-size:32px;color:var(--aaa)}
+.modhead p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.modgame{margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.modgame h3{font-size:22px}
+.modgame button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-height:36px;padding:0 12px;font-size:13px;flex:none}
+.modgame button:hover{border-color:var(--aaa);color:var(--aaa)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.mod{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none}
+.mod:hover{border-color:var(--aaa);box-shadow:0 0 0 1px var(--aaa)}
+.mod .thumb{width:96px;height:96px;border-radius:8px;background-color:var(--wine);background-repeat:no-repeat}
+.mod b{display:block;font-weight:400;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.mod .meta{display:block;font-size:13px;margin-top:3px}
+.mod .d{display:block;font-size:15px;line-height:1.4;margin-top:6px}
+#tagchips #modchip[aria-pressed=true]{color:#ffda91}
 </style>
 </head>
 <body>
@@ -379,7 +396,7 @@ function applyStatic(){
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let all=[],games=[],tier='all',tags=new Set();
+let all=[],games=[],mods=[],modsOnly=false,modsOpen=new Set(),tier='all',tags=new Set();
 const cover=g=>`<div class="cover"><em>${esc(g.name)}</em>${g.img?`<img alt="" loading="lazy" src="${esc(g.img)}" onerror="this.remove()">`:''}</div>`;
 const ICO={Counters:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7 9l4 4M11 9l-4 4M14 9h3M14 13h3M8 17h8"/>',Antiquity:'<path d="M4 13c0-5 3-9 8-9s8 4 8 9H4z"/><path d="M12 4V1M8 13v6h8v-6"/>',Historical:'<path d="M3 21V9h3V6h3v3h6V6h3v3h3v12z"/><path d="M10 21v-5h4v5"/>',Militaristic:'<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',Fantasy:'<path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4 1.5-7.5L3 9l6.5-.5z"/>','Sci-Fi':'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/>',Hexgrid:'<path d="M12 2l8 4.6v9.2L12 20.4 4 15.8V6.6z"/><path d="M12 7l4 2.3v4.6L12 16.2 8 13.9V9.3z"/>',RTS:'<path d="M4 21V10l4-3 4 3v11"/><path d="M12 21v-7h8v7M15 14v-3h2v3M2 21h20"/>',Sandbox:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',Unplaced:'<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/>'};
 const ico=k=>ICO[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`:'';
@@ -403,7 +420,7 @@ function chips(){
  for(const b of ($('ladder')?.children||[]))b.setAttribute('aria-pressed',b.dataset.t===tier);
  const counts={};games.forEach(g=>g.tags.forEach(x=>counts[x]=(counts[x]||0)+1));
  const top=['Antiquity','Historical','Militaristic','Fantasy','Sci-Fi','Sandbox','RTS','Hexgrid'].filter(k=>counts[k]);
- $('tagchips').innerHTML='<button class="tag" id="allthemes" aria-pressed="'+(!tags.size)+'">'+tr('Tümü','All')+'</button>'+top.map(x=>`<button class="tag" data-g="${esc(x)}" title="${counts[x]}" aria-pressed="${tags.has(x)}">${esc(tl('tags',x))}</button>`).join('');
+ $('tagchips').innerHTML='<button class="tag" id="allthemes" aria-pressed="'+(!tags.size&&!modsOnly)+'">'+tr('Tümü','All')+'</button>'+top.map(x=>`<button class="tag" data-g="${esc(x)}" title="${counts[x]}" aria-pressed="${tags.has(x)}">${esc(tl('tags',x))}</button>`).join('')+(mods.length?`<button class="tag" id="modchip" title="${mods.length}" aria-pressed="${modsOnly}">TW MODS</button>`:'');
 }
 function card(g,inTier){const t=T[g.tier];
  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(g.name+' trailer');
@@ -413,6 +430,26 @@ function card(g,inTier){const t=T[g.tier];
  <p class="d">${esc(gb(g))}</p></div>
  <div class="cta">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">Steam</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(tl('link',g.urlLabel||'Website'))}</a>`:''}<a href="${yt}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.trailer:'Trailer'}</a></div></article>`}
 const tr=(a,b)=>lang==='tr'?a:b;
+/* mods.json: {sheets:{<batch>:{src,cols,rows}}, mods:[...]}; each batch keeps its thumbnails in one sheet */
+let sheets={};
+const modText=m=>[m.name,m.author,m.blurb,m.blurb_tr,(all.find(g=>g.id===m.game)||{}).name,'mod'].join(' ').toLowerCase();
+const num=n=>Number(n).toLocaleString(lang==='tr'?'tr-TR':'en-US');
+const day=d=>new Date(d+'T12:00:00Z').toLocaleDateString(lang==='tr'?'tr-TR':'en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function modCard(m){
+ const s=sheets[m.added],c=m.cell;
+ const pos=s&&c!=null?`background-image:url(${esc(s.src)});background-size:${s.cols*100}% ${s.rows*100}%;background-position:${s.cols>1?c%s.cols/(s.cols-1)*100:0}% ${s.rows>1?Math.floor(c/s.cols)/(s.rows-1)*100:0}%`:'';
+ const facts=[m.score!=null&&tr('puan ','rated ')+num(m.score)+'/10',m.votes!=null&&num(m.votes)+tr(' oy',' ratings'),m.subs!=null&&num(m.subs)+tr(' abone',' subscribers')].filter(Boolean).join(' · ');
+ return `<a class="mod" href="${esc(m.url)}" target="_blank" rel="noopener"><span class="thumb" style="${pos}"></span><span><b>${esc(m.name)}</b><span class="meta">${esc(m.author)} · ${esc(m.site)}</span>${facts?`<span class="meta">${facts}</span>`:''}${m.updated?`<span class="meta">${tr('Güncelleme: ','Updated ')}${day(m.updated)}</span>`:''}<span class="d">${esc(lang==='tr'&&m.blurb_tr||m.blurb)}</span></span></a>`;
+}
+function modSection(q){
+ const L=mods.filter(m=>!q||modText(m).includes(q));
+ if(!L.length)return'';
+ const order=all.filter(g=>L.some(m=>m.game===g.id));
+ return `<section id="sec-mods"><div class="modhead"><h2>TW MODS</h2><p>${tr('Total War oyunları için en beğenilen ve güncel modlar. Her hafta yenileri eklenir.','The best-liked, still-updated mods for each Total War game. New ones every week.')} · ${L.length}</p></div>`+order.map(g=>{
+  const M=L.filter(m=>m.game===g.id).sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')||(b.votes??0)-(a.votes??0));
+  const openAll=q||modsOpen.has(g.id);
+  return `<div class="modgame"><h3>${esc(g.name)}</h3>${M.length>5&&!q?`<button data-mg="${esc(g.id)}" aria-expanded="${openAll}">${openAll?tr('Daha az göster','Show fewer'):tr('Tümünü göster','Show all')+' ('+M.length+')'}</button>`:''}</div><div class="mods">${(openAll?M:M.slice(0,5)).map(modCard).join('')}</div>`}).join('')+'</section>';
+}
 let visible=[],profile={},localOK=true;
 try{profile=JSON.parse(localStorage.getItem('mb-library-v1')||'{}')||{}}catch{localOK=false}
 function saveLibrary(){
@@ -435,7 +472,7 @@ $('filters').onclick=()=>{
 }
 $('mode').onchange=render;
 $('random').onclick=()=>{if(visible.length)open(visible[Math.floor(Math.random()*visible.length)].id)};
-$('reset').onclick=()=>{tier='all';tags.clear();$('mode').value=$('q').value='';$('sort').value='tier';chips();render()};
+$('reset').onclick=()=>{tier='all';tags.clear();modsOnly=false;$('mode').value=$('q').value='';$('sort').value='tier';chips();render()};
 $('dlg').addEventListener('close',()=>{if($('mode').value)render()});
 function personal(g){
  const p=profile[g.id];p.seen=true;
@@ -453,6 +490,12 @@ function personal(g){
 }
 function render(){
  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
+ if(modsOnly){
+  const h=modSection(q),n=mods.filter(m=>!q||modText(m).includes(q)).length;
+  visible=[];$('random').disabled=true;$('filters').textContent=tr('Filtreler','Filters');
+  $('count').textContent=n+tr(' mod',' mods');
+  $('list').innerHTML=h||`<div class="empty">${lang==='tr'?UI.tr.empty:'Nothing matches yet. Try fewer filters.'}</div>`;return;
+ }
  const src=games;
  let L=src.filter(g=>(tier==='all'||g.tier===tier)&&[...tags].every(x=>g.tags.includes(x))&&(!q||[g.name,g.dev,g.publisher,g.blurb,g.blurb_tr,...g.tags,...g.tags.map(x=>tl('tags',x))].join(' ').toLowerCase().includes(q)));
  const mode=$('mode').value;
@@ -462,10 +505,11 @@ function render(){
 
  $('count').textContent='';
  $('count').insertAdjacentText('beforeend',L.length+(L.length===src.length?'':' / '+src.length)+tr(' oyun',' games')+(mode?' · '+$('mode').selectedOptions[0].textContent:''));
- if(!L.length){$('list').innerHTML=`<div class="empty">${lang==='tr'?UI.tr.empty:'Nothing matches yet. Try fewer filters.'}</div>`;return}
+ const M=s==='tier'&&!mode&&!tags.size&&(tier==='all'||tier==='aaa')?modSection(q):'';
+ if(!L.length&&!M){$('list').innerHTML=`<div class="empty">${lang==='tr'?UI.tr.empty:'Nothing matches yet. Try fewer filters.'}</div>`;return}
  if(s==='tier'){
   $('list').innerHTML=TIERS.map(t=>{const G=L.filter(g=>g.tier===t.k);if(!G.length)return'';
-   return `<div class="tierhead" style="--c:${t.c};--k:url(img/kitchen-${t.k}.jpg)" id="sec-${t.k}"><h2>${t.n}</h2><p>${td(t)} · ${G.length}</p></div><div class="grid">${G.map(g=>card(g,1)).join('')}</div>`}).join('');
+   return `<div class="tierhead" style="--c:${t.c};--k:url(img/kitchen-${t.k}.jpg)" id="sec-${t.k}"><h2>${t.n}</h2><p>${td(t)} · ${G.length}</p></div><div class="grid">${G.map(g=>card(g,1)).join('')}</div>`}).join('')+M;
  }else{
   L=[...L].sort(s==='added'?(a,b)=>profile[b.id].added-profile[a.id].added:s==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.status==='Upcoming')-(a.status==='Upcoming')||(b.year??0)-(a.year??0));
   $('list').innerHTML=`<div class="grid" style="margin-top:12px">${L.map(g=>card(g)).join('')}</div>`;
@@ -485,19 +529,21 @@ function open(id){const g=all.find(x=>x.id===id);if(!g)return;const t=T[g.tier];
 document.addEventListener('click',e=>{
  if(e.target.closest('#langbtn')){lang=lang==='tr'?'en':'tr';try{localStorage.setItem('mb-lang',lang)}catch(x){}applyStatic();if(all.length){ladder();chips();render()}return}
  if(e.target.closest('.cta a'))return;
+ if(e.target.closest('#modchip')){modsOnly=!modsOnly;tags.clear();if(modsOnly)tier='all';chips();render();return}
+ const mg=e.target.closest('[data-mg]');if(mg){const k=mg.dataset.mg;modsOpen.has(k)?modsOpen.delete(k):modsOpen.add(k);render();document.querySelector(`[data-mg="${k}"]`)?.focus({preventScroll:true});return}
  const c=e.target.closest('.card');if(c)return open(c.dataset.id);
- const ch=e.target.closest('.rung[data-t]');if(ch){tier=tier===ch.dataset.t?'all':ch.dataset.t;chips();render();document.querySelector('.tools').scrollIntoView({block:'nearest'});return}
- if(e.target.closest('#allthemes')){tags.clear();chips();render();return}
- const tg=e.target.closest('[data-g]');if(tg){const x=tg.dataset.g;const active=tags.has(x);tags.clear();if(!active)tags.add(x);chips();render();return}
+ const ch=e.target.closest('.rung[data-t]');if(ch){modsOnly=false;tier=tier===ch.dataset.t?'all':ch.dataset.t;chips();render();document.querySelector('.tools').scrollIntoView({block:'nearest'});return}
+ if(e.target.closest('#allthemes')){tags.clear();modsOnly=false;chips();render();return}
+ const tg=e.target.closest('[data-g]');if(tg){const x=tg.dataset.g;const active=tags.has(x);tags.clear();modsOnly=false;if(!active)tags.add(x);chips();render();return}
  if(e.target.closest('.x')||e.target===$('dlg'))$('dlg').close();
 });
 $('q').addEventListener('input',render);$('sort').addEventListener('change',render);
-function route(){const h=location.hash.slice(1);if(T[h]){tier=h;$('sort').value='tier';chips();render();document.querySelector('.tools').scrollIntoView({block:'start'})}}
+function route(){const h=location.hash.slice(1);if(h==='mods'&&mods.length){modsOnly=true;tags.clear();chips();render();return}if(T[h]){tier=h;$('sort').value='tier';chips();render();document.querySelector('.tools').scrollIntoView({block:'start'})}}
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#list',games.map(g=>({Game:g.name,Tier:T[g.tier].n,Developer:g.dev,Team:g.team,Year:yr(g),Status:g.status,Setting:g.tags.join(', '),About:g.blurb,Steam:g.steam?`https://store.steampowered.com/app/${g.steam}/`:''}))));
 {let busy=false;const mo=new MutationObserver(()=>{if(busy)return;busy=true;fixGlyphs();mo.takeRecords();busy=false});mo.observe(document.body,{subtree:true,childList:true,characterData:true});fixGlyphs()}
 applyStatic();if(lang==='tr')$('count').textContent=UI.tr.loading;
-fetch('games.json').then(r=>r.json()).then(d=>{all=d;const now=Date.now();for(const g of d)profile[g.id]??={added:now};saveLibrary();games=d;ladder();chips();render();route()}).catch(()=>{$('count').textContent=lang==='tr'?UI.tr.fail:'Could not load the game list.'});
+Promise.all([fetch('games.json').then(r=>r.json()),fetch('mods.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,md])=>{all=d;mods=md.mods||[];sheets=md.sheets||{};const now=Date.now();for(const g of d)profile[g.id]??={added:now};saveLibrary();games=d;ladder();chips();render();route()}).catch(()=>{$('count').textContent=lang==='tr'?UI.tr.fail:'Could not load the game list.'});
 }
 </script>
 </body>
