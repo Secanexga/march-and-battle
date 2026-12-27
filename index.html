@@ -431,7 +431,7 @@ function chips(){
 }
 function card(g,inTier){const t=T[g.tier];
  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(g.name+' trailer');
- return `<article class="card" style="--c:${t.c}" data-id="${esc(g.id)}"><div style="position:relative">${cover(g)}<span class="pill">${esc(tl('status',g.status))}</span></div><div class="body">
+ return `<article class="card" style="--c:${t.c}" data-id="${esc(g.id)}"><div style="position:relative">${cover(g)}<span class="pill">${esc(tl('status',g.status))}${g.kind==='addon'?' · '+tr('Eklenti','Add-on'):''}</span></div><div class="body">
  ${inTier?'':`<div><span class="badge">${t.n}</span></div>`}
  <h3><button type="button" class="open">${esc(g.name)}</button></h3><div class="meta">${esc(g.dev)} · ${esc(tl('team',g.team))}${yr(g)?' · '+esc(yr(g)):''}</div>
  <p class="d">${esc(gb(g))}</p></div>
@@ -512,7 +512,7 @@ function render(){
 
  $('count').textContent='';
  $('count').insertAdjacentText('beforeend',L.length+(L.length===src.length?'':' / '+src.length)+tr(' oyun',' games')+(mode?' · '+$('mode').selectedOptions[0].textContent:''));
- const M=s==='tier'&&!mode&&!tags.size&&(tier==='all'||tier==='aaa')?modSection(q):'';
+ const M=s==='tier'&&!mode&&!tags.size&&kind!=='standalone'&&price!=='paid'&&(tier==='all'||tier==='aaa')?modSection(q):'';
  if(!L.length&&!M){$('list').innerHTML=`<div class="empty">${lang==='tr'?UI.tr.empty:'Nothing matches yet. Try fewer filters.'}</div>`;return}
  if(s==='tier'){
   $('list').innerHTML=TIERS.map(t=>{const G=L.filter(g=>g.tier===t.k);if(!G.length)return'';
@@ -527,7 +527,7 @@ function open(id){const g=all.find(x=>x.id===id);if(!g)return;const t=T[g.tier];
  const rd='https://www.reddit.com/search/?q='+encodeURIComponent('"'+g.name+'"');
  $('dlg').style.setProperty('--c',t.c);
  $('dlg').innerHTML=`<div style="position:relative"><button class="x" aria-label="Close">×</button>${cover(g)}</div>
- <div class="dbody"><div><span class="badge">${t.n}</span><span class="st">${esc(tl('status',g.status))}</span></div><h2>${esc(g.name)}</h2>
+ <div class="dbody"><div><span class="badge">${t.n}</span><span class="st">${esc(tl('status',g.status))}${g.kind==='addon'?' · '+tr('Eklenti','Add-on'):''}</span></div><h2>${esc(g.name)}</h2>
  <div class="meta">${esc(g.dev)} · ${esc(tl('team',g.team))}${g.publisher?(lang==='tr'?' · '+UI.tr.pub+': ':' · published by ')+esc(g.publisher):''}${yr(g)?' · '+esc(yr(g)):''}</div>
  <p style="margin:0">${esc(gb(g))}</p>${(g.shots||[]).length?`<div class="shots">${g.shots.map(x=>`<img alt="${lang==='tr'?esc(g.name)+' '+UI.tr.shot:'Screenshot of '+esc(g.name)}" loading="lazy" onerror="this.remove()" src="${esc(x)}">`).join('')}</div>`:''}<div class="pills">${g.tags.map(x=>`<span>${esc(tl('tags',x))}</span>`).join('')}</div>
  <div class="links">${g.steam?`<a href="https://store.steampowered.com/app/${g.steam}/" target="_blank" rel="noopener">${lang==='tr'?UI.tr.steam:'Steam page'}</a>`:''}${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(tl('link',g.urlLabel||'Website'))}</a>`:''}<a class="alt" href="${yt}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.trailers:'Watch trailers'}</a><a class="alt" href="${rd}" target="_blank" rel="noopener">${lang==='tr'?UI.tr.reddit:'Reddit talk'}</a></div></div>`;
