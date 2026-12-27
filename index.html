@@ -400,7 +400,7 @@ function applyStatic(){
 }
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let all=[],games=[],mods=[],modsOnly=false,modsOpen=new Set(),tier='all',tags=new Set(),price='';
+let all=[],games=[],mods=[],modsOnly=false,modsOpen=new Set(),tier='all',tags=new Set(),price='',kind='';
 const cover=g=>`<div class="cover"><em>${esc(g.name)}</em>${g.img?`<img alt="" loading="lazy" src="${esc(g.img)}" onerror="this.remove()">`:''}</div>`;
 const ICO={Counters:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7 9l4 4M11 9l-4 4M14 9h3M14 13h3M8 17h8"/>',Antiquity:'<path d="M4 13c0-5 3-9 8-9s8 4 8 9H4z"/><path d="M12 4V1M8 13v6h8v-6"/>',Historical:'<path d="M3 21V9h3V6h3v3h6V6h3v3h3v12z"/><path d="M10 21v-5h4v5"/>',Militaristic:'<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',Fantasy:'<path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4 1.5-7.5L3 9l6.5-.5z"/>','Sci-Fi':'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/>',Hexgrid:'<path d="M12 2l8 4.6v9.2L12 20.4 4 15.8V6.6z"/><path d="M12 7l4 2.3v4.6L12 16.2 8 13.9V9.3z"/>',RTS:'<path d="M4 21V10l4-3 4 3v11"/><path d="M12 21v-7h8v7M15 14v-3h2v3M2 21h20"/>',Sandbox:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',Unplaced:'<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/>'};
 const ico=k=>ICO[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`:'';
@@ -419,13 +419,15 @@ function ladder(){
  $('ladder').innerHTML=TIERS.map(t=>{const n=games.filter(g=>g.tier===t.k).length;
   return `<button class="rung" style="--c:${t.c}" data-t="${t.k}"><img class="scene" src="img/kitchen-${t.k}.jpg" alt=""><b>${t.n}<small>${td(t)}</small></b><span>${n}</span><div class="bar"><i style="width:${n/max*100}%;background:${t.c}"></i></div></button>`}).join('');
 }
+function seg(id,label,opts,cur,attr){return `<span class="price" id="${id}" role="group" aria-label="${label}">`+opts.map(([v,t,n])=>`<button class="pbtn" data-${attr}="${v}" title="${n}" aria-pressed="${cur===v}">${t}</button>`).join('')+'</span>'}
+function kindBtns(){return seg('kind',tr('Tür','Type'),[['standalone','Standalone',all.filter(g=>(g.kind||'standalone')==='standalone').length],['addon',tr('Eklenti','Add-on'),all.filter(g=>g.kind==='addon').length]],kind,'k')}
 function priceBtns(){return '<span class="price" id="price" role="group" aria-label="'+tr('Fiyat','Price')+'">'+['free','paid'].map(p=>`<button class="pbtn" data-p="${p}" title="${all.filter(g=>g.price===p).length}" aria-pressed="${price===p}">${p==='free'?tr('Ücretsiz','Free'):tr('Ücretli','Paid')}</button>`).join('')+'</span>'}
 function chips(){
  libraryControls();
  for(const b of ($('ladder')?.children||[]))b.setAttribute('aria-pressed',b.dataset.t===tier);
  const counts={};games.forEach(g=>g.tags.forEach(x=>counts[x]=(counts[x]||0)+1));
  const top=['Antiquity','Historical','Militaristic','Fantasy','Sci-Fi','Sandbox','RTS','Hexgrid'].filter(k=>counts[k]);
- $('tagchips').innerHTML=priceBtns()+'<button class="tag" id="allthemes" aria-pressed="'+(!tags.size&&!modsOnly)+'">'+tr('Tümü','All')+'</button>'+top.map(x=>`<button class="tag" data-g="${esc(x)}" title="${counts[x]}" aria-pressed="${tags.has(x)}">${esc(tl('tags',x))}</button>`).join('')+(mods.length?`<button class="tag" id="modchip" title="${mods.length}" aria-pressed="${modsOnly}">TW MODS</button>`:'');
+ $('tagchips').innerHTML=priceBtns()+kindBtns()+'<button class="tag" id="allthemes" aria-pressed="'+(!tags.size&&!modsOnly)+'">'+tr('Tümü','All')+'</button>'+top.map(x=>`<button class="tag" data-g="${esc(x)}" title="${counts[x]}" aria-pressed="${tags.has(x)}">${esc(tl('tags',x))}</button>`).join('')+(mods.length?`<button class="tag" id="modchip" title="${mods.length}" aria-pressed="${modsOnly}">TW MODS</button>`:'');
 }
 function card(g,inTier){const t=T[g.tier];
  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(g.name+' trailer');
@@ -477,7 +479,7 @@ $('filters').onclick=()=>{
 }
 $('mode').onchange=render;
 $('random').onclick=()=>{if(visible.length)open(visible[Math.floor(Math.random()*visible.length)].id)};
-$('reset').onclick=()=>{tier='all';tags.clear();price='';modsOnly=false;$('mode').value=$('q').value='';$('sort').value='tier';chips();render()};
+$('reset').onclick=()=>{tier='all';tags.clear();price='';kind='';modsOnly=false;$('mode').value=$('q').value='';$('sort').value='tier';chips();render()};
 $('dlg').addEventListener('close',()=>{if($('mode').value)render()});
 function personal(g){
  const p=profile[g.id];p.seen=true;
@@ -502,7 +504,7 @@ function render(){
   $('list').innerHTML=h||`<div class="empty">${lang==='tr'?UI.tr.empty:'Nothing matches yet. Try fewer filters.'}</div>`;return;
  }
  const src=games;
- let L=src.filter(g=>(tier==='all'||g.tier===tier)&&[...tags].every(x=>g.tags.includes(x))&&(!price||g.price===price)&&(!q||[g.name,g.dev,g.publisher,g.blurb,g.blurb_tr,...g.tags,...g.tags.map(x=>tl('tags',x))].join(' ').toLowerCase().includes(q)));
+ let L=src.filter(g=>(tier==='all'||g.tier===tier)&&[...tags].every(x=>g.tags.includes(x))&&(!price||g.price===price)&&(!kind||(g.kind||'standalone')===kind)&&(!q||[g.name,g.dev,g.publisher,g.blurb,g.blurb_tr,...g.tags,...g.tags.map(x=>tl('tags',x))].join(' ').toLowerCase().includes(q)));
  const mode=$('mode').value;
  if(mode)L=L.filter(g=>mode==='fresh'?!profile[g.id].seen:!!profile[g.id][mode]);
  visible=L;$('random').disabled=!L.length;
@@ -538,6 +540,7 @@ document.addEventListener('click',e=>{
  const mg=e.target.closest('[data-mg]');if(mg){const k=mg.dataset.mg;modsOpen.has(k)?modsOpen.delete(k):modsOpen.add(k);render();document.querySelector(`[data-mg="${k}"]`)?.focus({preventScroll:true});return}
  const c=e.target.closest('.card');if(c)return open(c.dataset.id);
  const ch=e.target.closest('.rung[data-t]');if(ch){modsOnly=false;tier=tier===ch.dataset.t?'all':ch.dataset.t;chips();render();document.querySelector('.tools').scrollIntoView({block:'nearest'});return}
+ const kb=e.target.closest('#kind .pbtn');if(kb){kind=kind===kb.dataset.k?'':kb.dataset.k;modsOnly=false;chips();render();return}
  const pb=e.target.closest('#price .pbtn');if(pb){price=price===pb.dataset.p?'':pb.dataset.p;modsOnly=false;chips();render();return}
  if(e.target.closest('#allthemes')){tags.clear();modsOnly=false;chips();render();return}
  const tg=e.target.closest('[data-g]');if(tg){const x=tg.dataset.g;const active=tags.has(x);tags.clear();modsOnly=false;if(!active)tags.add(x);chips();render();return}
