@@ -314,6 +314,21 @@ html{scroll-padding-top:130px}
 .mod .meta{display:block;font-size:13px;margin-top:3px}
 .mod .d{display:block;font-size:15px;line-height:1.4;margin-top:6px}
 #tagchips #modchip[aria-pressed=true]{color:#ffda91}
+#ownmenu{position:fixed;z-index:60;min-width:220px;background:#1f1416;border:1px solid #6b4a3a;border-radius:10px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif}
+#ownmenu[hidden]{display:none}
+#ownmenu .oh{font-size:12px;color:#a8958c;padding:4px 10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+#ownmenu button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:7px;font-size:14px;color:#ecdcd3;cursor:pointer}
+#ownmenu button:hover,#ownmenu button:focus-visible{background:#3a2629}
+#ownmenu button[aria-checked=true]{background:#2e1e21;font-weight:600}
+#ownmenu .sw{width:12px;height:12px;border-radius:50%;background:var(--o);box-shadow:0 0 8px var(--o);flex-shrink:0}
+#ownmenu .clr{color:#a8958c;font-size:13px;border-top:1px solid #3a2a2c;border-radius:0 0 7px 7px;margin-top:4px}
+.card{position:relative}
+.card[data-own]{border-color:var(--o);box-shadow:0 0 26px -6px var(--o),0 0 0 1px color-mix(in srgb,var(--o) 60%,transparent)}
+.card[data-own]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 50%,color-mix(in srgb,var(--o) 42%,transparent) 100%);box-shadow:inset 0 0 38px -6px var(--o)}
+.card[data-own]:hover{box-shadow:0 0 34px -4px var(--o),0 0 0 1px var(--o)}
+.ownrow{width:100%;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ownrow button{display:inline-flex;align-items:center;gap:6px}
+.ownrow .sw{width:10px;height:10px;border-radius:50%;background:var(--o)}
 </style>
 </head>
 <body>
@@ -327,7 +342,7 @@ html{scroll-padding-top:130px}
 
 <select id="sort" aria-label="Sort"><option value="tier">Sort by tier</option><option value="new">Newest first</option><option value="name">Name A–Z</option><option value="added">Recently added</option></select>
 <button id="filters" aria-controls="extras" aria-expanded="false">Filtreler</button>
-<div id="extras" hidden><select id="mode"></select><button id="random"></button><button id="reset"></button></div>
+<div id="ownmenu" role="menu" hidden></div><div id="extras" hidden><select id="mode"></select><button id="random"></button><button id="reset"></button></div>
 <div class="tags" id="tagchips" role="group" aria-label="Tags"></div></div></div>
 <section class="hero">
 <div class="split" aria-hidden="true"><div class="half map"></div><div class="half bat"></div></div>
@@ -431,7 +446,7 @@ function chips(){
 }
 function card(g,inTier){const t=T[g.tier];
  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(g.name+' trailer');
- return `<article class="card" style="--c:${t.c}" data-id="${esc(g.id)}"><div style="position:relative">${cover(g)}<span class="pill">${esc(tl('status',g.status))}${g.kind==='addon'?' · '+tr('Eklenti','Add-on'):''}</span></div><div class="body">
+ return `<article class="card"${ownAttr(g)} data-id="${esc(g.id)}"><div style="position:relative">${cover(g)}<span class="pill">${esc(tl('status',g.status))}${g.kind==='addon'?' · '+tr('Eklenti','Add-on'):''}</span></div><div class="body">
  ${inTier?'':`<div><span class="badge">${t.n}</span></div>`}
  <h3><button type="button" class="open">${esc(g.name)}</button></h3><div class="meta">${esc(g.dev)} · ${esc(tl('team',g.team))}${yr(g)?' · '+esc(yr(g)):''}</div>
  <p class="d">${esc(gb(g))}</p></div>
@@ -458,6 +473,21 @@ function modSection(q){
   return `<div class="modgame"><h3>${esc(g.name)}</h3>${M.length>5&&!q?`<button data-mg="${esc(g.id)}" aria-expanded="${openAll}">${openAll?tr('Daha az göster','Show fewer'):tr('Tümünü göster','Show all')+' ('+M.length+')'}</button>`:''}</div><div class="mods">${(openAll?M:M.slice(0,5)).map(modCard).join('')}</div>`}).join('')+'</section>';
 }
 let visible=[],profile={},localOK=true;
+const OWN=[['no','Almadım','Not bought','#8c929b'],['unplayed','Aldım, oynamadım','Bought, not played','#e3b04b'],['liked','Oynadım, beğendim','Played, liked it','#4fc373'],['unsure','Oynadım, emin değilim','Played, not sure','#5b9fe0'],['disliked','Oynadım, beğenmedim','Played, didn\'t like it','#d9533f']];
+const OWNC=Object.fromEntries(OWN.map(o=>[o[0],o[3]]));
+function ownAttr(g){const o=profile[g.id]&&profile[g.id].own;return OWNC[o]?` data-own="${o}" style="--c:${T[g.tier].c};--o:${OWNC[o]}"`:` style="--c:${T[g.tier].c}"`}
+function setOwn(id,v){const p=profile[id]??={added:Date.now()};if(v)p.own=v;else delete p.own;saveLibrary();
+ for(const el of document.querySelectorAll('.card[data-id="'+CSS.escape(id)+'"]')){const g=all.find(x=>x.id===id);el.outerHTML=card(g,!el.querySelector('.badge'))}
+ if($('mode').value.startsWith('own:'))render()}
+function ownMenu(id,x,y){const m=$('ownmenu');if(m.parentNode!==document.body)document.body.appendChild(m);const g=all.find(z=>z.id===id),cur=profile[id]&&profile[id].own;
+ m.innerHTML='<div class="oh">'+esc(g.name)+'</div>'+OWN.map(([k,a,b,c])=>`<button role="menuitemradio" aria-checked="${cur===k}" data-own="${k}" style="--o:${c}"><span class="sw"></span>${tr(a,b)}</button>`).join('')+(cur?`<button class="clr" data-own="">${tr('Durumu kaldır','Clear status')}</button>`:'');
+ m.dataset.id=id;m.hidden=false;ownAt=Date.now();const r=m.getBoundingClientRect();
+ m.style.left=Math.max(6,Math.min(x,innerWidth-r.width-6))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-r.height-6))+'px';m.querySelector('button').focus({preventScroll:true})}
+let ownAt=0;function closeOwn(e){if(e&&e.type==='scroll'&&Date.now()-ownAt<400)return;const m=$('ownmenu');if(m&&!m.hidden){m.hidden=true}}
+document.addEventListener('contextmenu',e=>{const c=e.target.closest('.card[data-id]');if(!c)return;e.preventDefault();ownMenu(c.dataset.id,e.clientX,e.clientY)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#ownmenu'))closeOwn()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOwn()});
+addEventListener('scroll',closeOwn,{passive:true});addEventListener('resize',closeOwn);
 try{profile=JSON.parse(localStorage.getItem('mb-library-v1')||'{}')||{}}catch{localOK=false}
 function saveLibrary(){
  try{localStorage.setItem('mb-library-v1',JSON.stringify(profile))}
@@ -466,7 +496,7 @@ function saveLibrary(){
 }
 function libraryControls(){
  const mode=$('mode').value;
- $('mode').innerHTML=[['',tr('Tüm oyunlar','All games')],['fav',tr('Favorilerim','Favorites')],['later',tr('Daha sonra incele','Review later')],['fresh',tr('İncelemediklerim','Unseen')],['note',tr('Not aldıklarım','With notes')]].map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');
+ $('mode').innerHTML=[['',tr('Tüm oyunlar','All games')],['fav',tr('Favorilerim','Favorites')],['later',tr('Daha sonra incele','Review later')],['fresh',tr('İncelemediklerim','Unseen')],['note',tr('Not aldıklarım','With notes')],...OWN.map(([k,a,b])=>['own:'+k,tr(a,b)])].map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');
  $('mode').value=mode;
  $('random').textContent=tr('Rastgele oyun','Random game');
  $('reset').textContent=tr('Temizle','Reset');
@@ -484,9 +514,10 @@ $('dlg').addEventListener('close',()=>{if($('mode').value)render()});
 function personal(g){
  const p=profile[g.id];p.seen=true;
  const box=document.createElement('div');box.className='personal';
- box.innerHTML='<button data-key="fav">★ '+tr('Favori','Favorite')+'</button><button data-key="later">'+tr('Daha sonra incele','Review later')+'</button><textarea maxlength="5000"></textarea><small id="storage"></small>';
+ box.innerHTML='<div class="ownrow" role="group">'+OWN.map(([k,a,b,c])=>`<button data-own="${k}" style="--o:${c}" aria-pressed="${p.own===k}"><span class="sw"></span>${tr(a,b)}</button>`).join('')+'</div><button data-key="fav">★ '+tr('Favori','Favorite')+'</button><button data-key="later">'+tr('Daha sonra incele','Review later')+'</button><textarea maxlength="5000"></textarea><small id="storage"></small>';
  $('dlg').querySelector('.links').before(box);
- for(const b of box.querySelectorAll('button')){
+ for(const b of box.querySelectorAll('.ownrow button'))b.onclick=()=>{const v=p.own===b.dataset.own?'':b.dataset.own;setOwn(g.id,v);for(const x of box.querySelectorAll('.ownrow button'))x.setAttribute('aria-pressed',x.dataset.own===v)};
+ for(const b of box.querySelectorAll('button[data-key]')){
   const k=b.dataset.key;b.setAttribute('aria-pressed',!!p[k]);
   b.onclick=()=>{p[k]=!p[k];b.setAttribute('aria-pressed',p[k]);saveLibrary()};
  }
@@ -506,7 +537,7 @@ function render(){
  const src=games;
  let L=src.filter(g=>(tier==='all'||g.tier===tier)&&[...tags].every(x=>g.tags.includes(x))&&(!price||g.price===price)&&(!kind||(g.kind||'standalone')===kind)&&(!q||[g.name,g.dev,g.publisher,g.blurb,g.blurb_tr,...g.tags,...g.tags.map(x=>tl('tags',x))].join(' ').toLowerCase().includes(q)));
  const mode=$('mode').value;
- if(mode)L=L.filter(g=>mode==='fresh'?!profile[g.id].seen:!!profile[g.id][mode]);
+ if(mode)L=L.filter(g=>mode.startsWith('own:')?profile[g.id].own===mode.slice(4):mode==='fresh'?!profile[g.id].seen:!!profile[g.id][mode]);
  visible=L;$('random').disabled=!L.length;
  $('filters').textContent=tr('Filtreler','Filters')+(tier==='all'?'':' · '+T[tier].n)+(mode?' •':'');
 
@@ -534,6 +565,7 @@ function open(id){const g=all.find(x=>x.id===id);if(!g)return;const t=T[g.tier];
  personal(g); $('dlg').showModal();
 }
 document.addEventListener('click',e=>{
+ const ob=e.target.closest('#ownmenu button');if(ob){setOwn($('ownmenu').dataset.id,ob.dataset.own);closeOwn();return}
  if(e.target.closest('#langbtn')){lang=lang==='tr'?'en':'tr';try{localStorage.setItem('mb-lang',lang)}catch(x){}applyStatic();if(all.length){ladder();chips();render()}return}
  if(e.target.closest('.cta a'))return;
  if(e.target.closest('#modchip')){modsOnly=!modsOnly;tags.clear();if(modsOnly)tier='all';chips();render();return}
