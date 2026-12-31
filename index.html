@@ -329,6 +329,12 @@ html{scroll-padding-top:130px}
 .ownrow{width:100%;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .ownrow button{display:inline-flex;align-items:center;gap:6px}
 .ownrow .sw{width:10px;height:10px;border-radius:50%;background:var(--o)}
+/* Wide screens (Fatih 2026-12-31): use the full width, 6 cards a row with roomier gaps, card text a bit larger */
+@media(min-width:1400px){
+.top .wrap,.tools .wrap,main.wrap,.about .wrap,.submit .wrap,footer .wrap{max-width:none;padding-inline:clamp(24px,3vw,64px)}
+main.wrap .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 30px}
+main.wrap .card .body{font-size:1.04em}
+}
 </style>
 </head>
 <body>
